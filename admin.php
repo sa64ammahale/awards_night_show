@@ -166,7 +166,7 @@ $statusMap = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Award Manager — InCredit Awards 2025</title>
+    <title>Award Manager — INCREDIT SOLUTIONS UDAAN AWARDS 2026</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -746,12 +746,12 @@ $statusMap = [
             <img src="images/logo_transparent.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
             <div>
                 <h1 class="page-title">Award Manager</h1>
-                <div class="page-subtitle">InCredit Awards 2025</div>
+                <div class="page-subtitle">InCredit Solutions Udaan Awards 2026</div>
             </div>
         </div>
         <a href="index.php" class="btn-gold">
-            <i class="fas fa-dharmachakra"></i>
-            <span>Launch Wheel</span>
+            <i class="fas fa-film"></i>
+            <span>Launch Stage Reel</span>
         </a>
     </div>
 </header>

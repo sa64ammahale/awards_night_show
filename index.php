@@ -16,7 +16,7 @@ if ($result && $result->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InCredit Awards 2025</title>
+    <title>INCREDIT SOLUTIONS UDAAN AWARDS 2026</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,18 +24,20 @@ if ($result && $result->num_rows > 0) {
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #07070a;
-            --bg-elevated: rgba(18, 18, 24, 0.88);
+            --bg-base: #060609;
             --gold: #d4af37;
-            --gold-bright: #f5dc84;
-            --gold-deep: #9f7c1f;
+            --gold-bright: #f7e191;
+            --gold-deep: #9c781a;
             --gold-soft: rgba(212, 175, 55, 0.14);
-            --gold-border: rgba(212, 175, 55, 0.3);
-            --text-primary: #f8f5ec;
-            --text-muted: #9f9887;
+            --gold-border: rgba(212, 175, 55, 0.34);
+            --text-primary: #faf6ec;
+            --text-muted: #9f9886;
             --danger: #e05252;
-            --header-h: 70px;
-            --dock-h: 78px;
+            --header-h: 76px;
+            --dock-h: 92px;
+            --card-w: 220px;
+            --card-h: 300px;
+            --card-gap: 20px;
         }
 
         * { box-sizing: border-box; }
@@ -51,37 +53,49 @@ if ($result && $result->num_rows > 0) {
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Ambient Gala Backdrop */
+        /* Evolved Black & Champagne Gold "Udaan" Gala Backdrop */
         body::before {
             content: "";
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.03) 34%, transparent 62%),
-                radial-gradient(circle at 12% 18%, rgba(212, 175, 55, 0.07) 0%, transparent 38%),
-                radial-gradient(circle at 88% 82%, rgba(166, 124, 24, 0.08) 0%, transparent 40%),
-                linear-gradient(180deg, #0b0b10 0%, #050507 100%);
+                radial-gradient(ellipse 68% 48% at 50% 48%, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.04) 40%, transparent 72%),
+                radial-gradient(circle at 14% 16%, rgba(247, 225, 145, 0.08) 0%, transparent 36%),
+                radial-gradient(circle at 86% 84%, rgba(166, 124, 24, 0.1) 0%, transparent 40%),
+                linear-gradient(180deg, #0b0b12 0%, #050507 100%);
             pointer-events: none;
             z-index: 0;
         }
 
-        .ambient-grid {
+        /* Subtle upward golden light rays ("Udaan" = Soaring/Flight) */
+        .udaan-beams {
             position: fixed;
             inset: 0;
-            background-image:
-                linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
-            background-size: 64px 64px;
-            mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
-            -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 72%);
+            background:
+                conic-gradient(from 195deg at 50% 110%,
+                    transparent 0deg,
+                    rgba(212, 175, 55, 0.045) 14deg,
+                    transparent 28deg,
+                    rgba(247, 225, 145, 0.035) 42deg,
+                    transparent 58deg,
+                    rgba(212, 175, 55, 0.04) 75deg,
+                    transparent 90deg);
             pointer-events: none;
             z-index: 0;
+            opacity: 0.85;
+        }
+
+        #sparksCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
         }
 
         /* Header */
         .app-header {
             position: relative;
-            z-index: 20;
+            z-index: 30;
             height: var(--header-h);
             display: grid;
             grid-template-columns: 1fr auto 1fr;
@@ -90,7 +104,7 @@ if ($result && $result->num_rows > 0) {
             background: rgba(8, 8, 12, 0.78);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
         }
 
         .brand-wrap {
@@ -107,27 +121,31 @@ if ($result && $result->num_rows > 0) {
             filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.45));
         }
 
+        .brand-center {
+            text-align: center;
+        }
+
+        .brand-eyebrow {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-bright);
+            opacity: 0.85;
+            font-weight: 500;
+            margin-bottom: 1px;
+        }
+
         .brand-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.55rem;
-            font-weight: 700;
+            font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+            font-weight: 800;
             margin: 0;
-            letter-spacing: 0.4px;
-            background: linear-gradient(120deg, #fff5d6 0%, var(--gold) 50%, var(--gold-bright) 100%);
+            letter-spacing: 1px;
+            background: linear-gradient(120deg, #fff6d9 0%, var(--gold) 48%, var(--gold-bright) 100%);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-align: center;
             white-space: nowrap;
-        }
-
-        .header-subtitle {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 2.2px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-top: -2px;
         }
 
         .progress-pill {
@@ -138,7 +156,7 @@ if ($result && $result->num_rows > 0) {
             border-radius: 999px;
             background: var(--gold-soft);
             border: 1px solid var(--gold-border);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 500;
             color: var(--gold-bright);
             white-space: nowrap;
@@ -216,170 +234,257 @@ if ($result && $result->num_rows > 0) {
             z-index: 10;
             height: calc(100vh - var(--header-h) - var(--dock-h));
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px 24px 8px;
-        }
-
-        .wheel-shell {
-            position: relative;
-            width: min(calc(100vh - var(--header-h) - var(--dock-h) - 34px), calc(100vw - 48px), 680px);
-            height: min(calc(100vh - var(--header-h) - var(--dock-h) - 34px), calc(100vw - 48px), 680px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Animated glowing ring ONLY (never rotates canvas or pointer!) */
-        .wheel-halo {
-            position: absolute;
-            inset: -10px;
-            border-radius: 50%;
-            background: conic-gradient(
-                from 0deg,
-                rgba(212, 175, 55, 0.95) 0deg,
-                rgba(245, 220, 132, 0.25) 60deg,
-                rgba(212, 175, 55, 0.08) 120deg,
-                rgba(212, 175, 55, 0.95) 180deg,
-                rgba(245, 220, 132, 0.25) 240deg,
-                rgba(212, 175, 55, 0.08) 300deg,
-                rgba(212, 175, 55, 0.95) 360deg
-            );
-            animation: spinHalo 14s linear infinite;
-            box-shadow: 0 0 60px rgba(212, 175, 55, 0.22), 0 0 120px rgba(212, 175, 55, 0.08);
-            z-index: 1;
-        }
-
-        .wheel-halo::after {
-            content: "";
-            position: absolute;
-            inset: 5px;
-            border-radius: 50%;
-            background: #0a0a0e;
-        }
-
-        @keyframes spinHalo {
-            to { transform: rotate(360deg); }
-        }
-
-        #canvas {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            display: block;
-            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85), 0 18px 48px rgba(0, 0, 0, 0.7);
-        }
-
-        /* Fixed Pointer at 12 o'clock with tick bounce */
-        .pointer-wrap {
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            transform-origin: 50% 10px;
-            z-index: 15;
-            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 12px rgba(224, 82, 82, 0.6));
-            transition: transform 0.06s ease-out;
-            pointer-events: none;
-        }
-
-        .pointer-wrap.tick {
-            transform: translateX(-50%) rotate(-14deg);
-        }
-
-        .pointer-svg {
-            width: 46px;
-            height: 56px;
-            display: block;
-        }
-
-        /* Center Hub SPIN Button */
-        .center-hub {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 12;
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            border: 3px solid var(--gold-bright);
-            background: radial-gradient(circle at 35% 30%, #f7e191 0%, var(--gold) 52%, var(--gold-deep) 100%);
-            color: #141006;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 800;
-            font-size: 0.92rem;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            box-shadow:
-                0 0 0 6px rgba(10, 10, 14, 0.9),
-                0 0 0 8px rgba(212, 175, 55, 0.45),
-                0 10px 30px rgba(0, 0, 0, 0.7),
-                0 0 32px rgba(212, 175, 55, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-            outline: none !important;
+            padding: 16px 0;
         }
 
-        .center-hub i {
-            font-size: 1.15rem;
-            margin-bottom: 2px;
+        .stage-caption {
+            text-align: center;
+            margin-bottom: 24px;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .center-hub:hover:not(:disabled) {
-            transform: translate(-50%, -50%) scale(1.07);
-            filter: brightness(1.08);
-            box-shadow:
-                0 0 0 6px rgba(10, 10, 14, 0.9),
-                0 0 0 9px rgba(245, 220, 132, 0.75),
-                0 12px 34px rgba(0, 0, 0, 0.8),
-                0 0 44px rgba(212, 175, 55, 0.65);
+        .stage-caption::before,
+        .stage-caption::after {
+            content: "";
+            width: 44px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
 
-        .center-hub:active:not(:disabled) {
-            transform: translate(-50%, -50%) scale(0.96);
+        /* Horizontal Photo Reel Shell */
+        .reel-shell {
+            position: relative;
+            width: 100%;
+            max-width: 1680px;
+            padding: 34px 0;
         }
 
-        .center-hub:disabled {
-            cursor: not-allowed;
-            filter: grayscale(0.45) brightness(0.8);
-        }
-
-        .center-hub.pulse::after {
+        /* Top & bottom horizontal gold rails */
+        .reel-shell::before,
+        .reel-shell::after {
             content: "";
             position: absolute;
-            inset: -10px;
-            border-radius: 50%;
-            border: 2px solid rgba(245, 220, 132, 0.55);
-            animation: hubPulse 2.2s ease-out infinite;
+            left: 4%;
+            right: 4%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 20%, rgba(247, 225, 145, 0.85) 50%, rgba(212, 175, 55, 0.55) 80%, transparent 100%);
+            z-index: 5;
+        }
+        .reel-shell::before { top: 0; }
+        .reel-shell::after { bottom: 0; }
+
+        .reel-viewport {
+            position: relative;
+            width: 100%;
+            height: calc(var(--card-h) + 34px);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Edge fade masks */
+        .reel-viewport::before,
+        .reel-viewport::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 16%;
+            min-width: 72px;
+            z-index: 12;
+            pointer-events: none;
+        }
+        .reel-viewport::before {
+            left: 0;
+            background: linear-gradient(90deg, #07070b 0%, rgba(7, 7, 11, 0.82) 38%, transparent 100%);
+        }
+        .reel-viewport::after {
+            right: 0;
+            background: linear-gradient(270deg, #07070b 0%, rgba(7, 7, 11, 0.82) 38%, transparent 100%);
+        }
+
+        /* Center Spotlight Frame */
+        .center-spotlight {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: calc(var(--card-w) + 18px);
+            height: calc(var(--card-h) + 18px);
+            transform: translate(-50%, -50%);
+            border-radius: 22px;
+            border: 2px solid rgba(247, 225, 145, 0.85);
+            box-shadow:
+                0 0 0 1px rgba(212, 175, 55, 0.25),
+                0 0 42px rgba(212, 175, 55, 0.34),
+                inset 0 0 28px rgba(212, 175, 55, 0.12);
+            pointer-events: none;
+            z-index: 15;
+            transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+        }
+
+        .center-spotlight.locked {
+            border-color: #fff3c4;
+            transform: translate(-50%, -50%) scale(1.04);
+            box-shadow:
+                0 0 0 4px rgba(212, 175, 55, 0.38),
+                0 0 70px rgba(247, 225, 145, 0.65),
+                0 0 120px rgba(212, 175, 55, 0.35),
+                inset 0 0 36px rgba(247, 225, 145, 0.22);
+            animation: lockPulse 0.9s ease-out;
+        }
+
+        @keyframes lockPulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            40% { transform: translate(-50%, -50%) scale(1.08); }
+            100% { transform: translate(-50%, -50%) scale(1.04); }
+        }
+
+        /* Top & bottom indicator needles */
+        .needle {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            z-index: 18;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(247, 225, 145, 0.9));
+            transition: transform 0.06s ease-out;
+        }
+
+        .needle.top {
+            top: 2px;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 22px solid var(--gold-bright);
+            transform-origin: 50% 0%;
+        }
+
+        .needle.bottom {
+            bottom: 2px;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 22px solid var(--gold-bright);
+            transform-origin: 50% 100%;
+        }
+
+        .needle.top.tick { transform: translateX(-50%) scaleY(1.22); }
+        .needle.bottom.tick { transform: translateX(-50%) scaleY(1.22); }
+
+        /* Center laser hairline behind cards */
+        .center-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(180deg, rgba(247, 225, 145, 0.7), rgba(247, 225, 145, 0.12), rgba(247, 225, 145, 0.7));
+            z-index: 2;
             pointer-events: none;
         }
 
-        @keyframes hubPulse {
-            0% { transform: scale(0.95); opacity: 0.9; }
-            100% { transform: scale(1.38); opacity: 0; }
+        /* Moving Track */
+        .reel-track {
+            display: flex;
+            align-items: center;
+            gap: var(--card-gap);
+            will-change: transform;
+            position: relative;
+            z-index: 6;
+            padding: 0;
+        }
+
+        /* Portrait Nominee Card */
+        .nominee-card {
+            flex: 0 0 var(--card-w);
+            width: var(--card-w);
+            height: var(--card-h);
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            background: #14141d;
+            border: 1.5px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+            transition: transform 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+        }
+
+        .nominee-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .nominee-card-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #1b1812 0%, #0e0e14 100%);
+            color: var(--gold-bright);
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .nominee-card-overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 40px 14px 14px;
+            background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.72) 45%, rgba(5, 5, 8, 0.96) 100%);
+            text-align: center;
+        }
+
+        .nominee-card-name {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.25;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .nominee-card.is-winner {
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 38px rgba(247, 225, 145, 0.55);
+            transform: scale(1.03);
+            z-index: 9;
+        }
+
+        .nominee-card.dimmed {
+            filter: brightness(0.38) saturate(0.6);
         }
 
         /* Empty / Completed Overlay */
         .empty-state {
             position: absolute;
             inset: 0;
-            z-index: 16;
-            border-radius: 50%;
-            background: rgba(10, 10, 14, 0.94);
+            z-index: 22;
+            background: rgba(8, 8, 12, 0.9);
+            backdrop-filter: blur(8px);
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             padding: 36px;
-            border: 2px solid var(--gold-border);
         }
 
         .empty-state.show { display: flex; }
@@ -396,34 +501,40 @@ if ($result && $result->num_rows > 0) {
             font-size: 2.2rem;
             color: var(--gold-bright);
             margin-bottom: 18px;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 0 34px rgba(212, 175, 55, 0.28);
         }
 
         .empty-state h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 1.9rem;
+            font-size: 2rem;
             color: var(--gold-bright);
             margin-bottom: 8px;
         }
 
         .empty-state p {
             color: var(--text-muted);
-            font-size: 0.9rem;
-            max-width: 280px;
-            margin-bottom: 20px;
+            font-size: 0.92rem;
+            max-width: 360px;
+            margin-bottom: 22px;
         }
 
         /* Bottom Action Dock */
         .action-dock {
             position: relative;
-            z-index: 20;
+            z-index: 25;
             height: var(--dock-h);
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 18px;
-            padding: 0 24px;
-            background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.85) 100%);
+            gap: 10px;
+            padding: 0 24px 8px;
+        }
+
+        .dock-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
         }
 
         .btn-gold-primary {
@@ -433,21 +544,21 @@ if ($result && $result->num_rows > 0) {
             gap: 10px;
             border: none;
             border-radius: 999px;
-            padding: 13px 34px;
-            font-size: 1rem;
+            padding: 14px 40px;
+            font-size: 1.02rem;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             text-transform: uppercase;
             color: #141006;
-            background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 60%, #c19a24 100%);
-            box-shadow: 0 8px 26px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            background: linear-gradient(135deg, #fff0b3 0%, var(--gold) 58%, #bc931e 100%);
+            box-shadow: 0 8px 28px rgba(212, 175, 55, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
         }
 
         .btn-gold-primary:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            box-shadow: 0 14px 36px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
         }
 
         .btn-gold-primary:active:not(:disabled) { transform: translateY(0); }
@@ -458,7 +569,7 @@ if ($result && $result->num_rows > 0) {
             align-items: center;
             gap: 14px;
             color: var(--text-muted);
-            font-size: 0.78rem;
+            font-size: 0.76rem;
         }
 
         .kbd {
@@ -468,7 +579,7 @@ if ($result && $result->num_rows > 0) {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-primary);
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             margin-right: 4px;
         }
@@ -486,10 +597,7 @@ if ($result && $result->num_rows > 0) {
             transition: opacity 0.3s ease;
         }
 
-        .drawer-backdrop.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
+        .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
         .hof-drawer {
             position: fixed;
@@ -541,11 +649,7 @@ if ($result && $result->num_rows > 0) {
             transition: all 0.2s ease;
         }
 
-        .drawer-close:hover {
-            color: #fff;
-            border-color: var(--gold-border);
-            background: var(--gold-soft);
-        }
+        .drawer-close:hover { color: #fff; border-color: var(--gold-border); background: var(--gold-soft); }
 
         .hof-stats {
             display: grid;
@@ -562,40 +666,15 @@ if ($result && $result->num_rows > 0) {
             border: 1px solid rgba(255, 255, 255, 0.07);
         }
 
-        .hof-stat-value {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--gold-bright);
-            line-height: 1.1;
-        }
+        .hof-stat-value { font-size: 1.35rem; font-weight: 700; color: var(--gold-bright); line-height: 1.1; }
+        .hof-stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
 
-        .hof-stat-label {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-        }
-
-        .hof-body {
-            flex: 1;
-            overflow-y: auto;
-            padding: 16px 22px;
-        }
-
+        .hof-body { flex: 1; overflow-y: auto; padding: 16px 22px; }
         .hof-body::-webkit-scrollbar { width: 6px; }
         .hof-body::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.3); border-radius: 999px; }
 
-        .hof-empty {
-            text-align: center;
-            padding: 48px 18px;
-            color: var(--text-muted);
-        }
-
-        .hof-empty i {
-            font-size: 2.2rem;
-            color: rgba(212, 175, 55, 0.35);
-            margin-bottom: 12px;
-        }
+        .hof-empty { text-align: center; padding: 48px 18px; color: var(--text-muted); }
+        .hof-empty i { font-size: 2.2rem; color: rgba(212, 175, 55, 0.35); margin-bottom: 12px; }
 
         .winner-item {
             display: flex;
@@ -610,57 +689,14 @@ if ($result && $result->num_rows > 0) {
             transition: all 0.2s ease;
         }
 
-        .winner-item:hover {
-            background: var(--gold-soft);
-            border-color: var(--gold);
-            transform: translateX(-2px);
-        }
-
-        .winner-item-rank {
-            width: 24px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--gold);
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .winner-item-avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--gold);
-            background: #1a1a22;
-            flex-shrink: 0;
-        }
-
+        .winner-item:hover { background: var(--gold-soft); border-color: var(--gold); transform: translateX(-2px); }
+        .winner-item-rank { width: 24px; font-size: 0.75rem; font-weight: 700; color: var(--gold); text-align: center; flex-shrink: 0; }
+        .winner-item-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #1a1a22; flex-shrink: 0; }
         .winner-item-meta { min-width: 0; flex: 1; }
+        .winner-item-name { font-size: 0.92rem; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .winner-item-award { font-size: 0.76rem; color: var(--gold-bright); opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .winner-item-name {
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .winner-item-award {
-            font-size: 0.76rem;
-            color: var(--gold-bright);
-            opacity: 0.85;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .hof-footer {
-            padding: 16px 22px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            display: flex;
-            gap: 10px;
-        }
+        .hof-footer { padding: 16px 22px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: flex; gap: 10px; }
 
         .btn-danger-soft {
             flex: 1;
@@ -678,21 +714,16 @@ if ($result && $result->num_rows > 0) {
             cursor: pointer;
             transition: all 0.2s ease;
         }
-
-        .btn-danger-soft:hover {
-            background: rgba(224, 82, 82, 0.24);
-            border-color: var(--danger);
-            color: #fff;
-        }
+        .btn-danger-soft:hover { background: rgba(224, 82, 82, 0.24); border-color: var(--danger); color: #fff; }
 
         /* Winner Spotlight Modal */
         .modal-backdrop.show { opacity: 0.86; background: #030305; }
 
         #winnerModal .modal-content {
-            background: radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.12), transparent 55%), #0c0c12;
+            background: radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.14), transparent 55%), #0c0c12;
             border: 1px solid var(--gold);
             border-radius: 26px;
-            box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2), 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 70px rgba(212, 175, 55, 0.18);
+            box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.2), 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 70px rgba(212, 175, 55, 0.2);
             overflow: hidden;
             color: var(--text-primary);
             position: relative;
@@ -716,11 +747,7 @@ if ($result && $result->num_rows > 0) {
             align-items: center;
             justify-content: center;
         }
-
-        .modal-close-btn:hover {
-            background: var(--gold);
-            color: #0b0b0e;
-        }
+        .modal-close-btn:hover { background: var(--gold); color: #0b0b0e; }
 
         .media-stage {
             position: relative;
@@ -745,13 +772,7 @@ if ($result && $result->num_rows > 0) {
             z-index: 0;
         }
 
-        .winner-img, .winner-video {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
+        .winner-img, .winner-video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
 
         .winner-badge-label {
             display: inline-flex;
@@ -779,12 +800,7 @@ if ($result && $result->num_rows > 0) {
             margin-bottom: 22px;
         }
 
-        .winner-controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 22px;
-        }
+        .winner-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
 
         .btn-song {
             display: inline-flex;
@@ -800,46 +816,18 @@ if ($result && $result->num_rows > 0) {
             cursor: pointer;
             transition: all 0.2s ease;
         }
+        .btn-song:hover:not(:disabled) { background: var(--gold-soft); border-color: var(--gold); color: var(--gold-bright); }
+        .btn-song.playing { background: var(--gold); color: #141006; border-color: var(--gold-bright); }
+        .btn-song:disabled { opacity: 0.4; cursor: not-allowed; }
 
-        .btn-song:hover:not(:disabled) {
-            background: var(--gold-soft);
-            border-color: var(--gold);
-        }
-
-        .btn-song.playing {
-            background: var(--gold);
-            color: #141006;
-            border-color: var(--gold-bright);
-        }
-
-        .btn-song:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .eq-bars {
-            display: none;
-            align-items: flex-end;
-            gap: 2px;
-            height: 14px;
-        }
-
+        .eq-bars { display: none; align-items: flex-end; gap: 2px; height: 14px; }
         .btn-song.playing .eq-bars { display: inline-flex; }
-
-        .eq-bars span {
-            width: 3px;
-            background: #141006;
-            border-radius: 2px;
-            animation: eqBounce 0.7s ease-in-out infinite alternate;
-        }
+        .eq-bars span { width: 3px; background: #141006; border-radius: 2px; animation: eqBounce 0.7s ease-in-out infinite alternate; }
         .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
         .eq-bars span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
         .eq-bars span:nth-child(3) { height: 9px; animation-delay: 0.4s; }
 
-        @keyframes eqBounce {
-            from { transform: scaleY(0.35); }
-            to { transform: scaleY(1); }
-        }
+        @keyframes eqBounce { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
 
         .btn-reveal {
             display: inline-flex;
@@ -856,18 +844,16 @@ if ($result && $result->num_rows > 0) {
             box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
             transition: all 0.2s ease;
         }
-
         .btn-reveal:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
         .award-reveal-card {
             display: none;
             padding: 20px 22px;
             border-radius: 16px;
-            background: rgba(212, 175, 55, 0.07);
-            border: 1px solid rgba(212, 175, 55, 0.32);
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.34);
             animation: revealSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-
         .award-reveal-card.show { display: block; }
 
         @keyframes revealSlide {
@@ -893,7 +879,6 @@ if ($result && $result->num_rows > 0) {
             margin: 0;
         }
 
-        /* Confirm Reset Modal */
         #resetModal .modal-content {
             background: #121218;
             border: 1px solid var(--gold-border);
@@ -901,10 +886,9 @@ if ($result && $result->num_rows > 0) {
             color: var(--text-primary);
         }
 
-        /* Toast notification */
         .app-toast {
             position: fixed;
-            bottom: 92px;
+            bottom: 102px;
             left: 50%;
             transform: translateX(-50%) translateY(20px);
             background: rgba(18, 18, 24, 0.96);
@@ -920,53 +904,46 @@ if ($result && $result->num_rows > 0) {
             transition: all 0.3s ease;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
-
-        .app-toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        .app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         @media (max-width: 991px) {
-            .app-header {
-                grid-template-columns: auto 1fr auto;
-                padding: 0 14px;
-            }
-            .brand-title { font-size: 1.2rem; }
-            .header-subtitle, .shortcut-hint, .btn-label { display: none; }
-            .progress-pill { display: none; }
+            :root { --card-w: 180px; --card-h: 248px; --card-gap: 16px; }
+            .app-header { grid-template-columns: auto 1fr auto; padding: 0 14px; }
+            .brand-eyebrow, .shortcut-hint, .btn-label, .progress-pill { display: none; }
+            .brand-title { font-size: 1rem; white-space: normal; line-height: 1.15; }
             .media-stage { height: 320px; margin-bottom: 22px; }
-            .winner-name { text-align: center; }
-            .winner-badge-wrap { text-align: center; }
+            .winner-name, .winner-badge-wrap { text-align: center; }
             .winner-controls { justify-content: center; }
         }
 
         @media (max-width: 576px) {
-            .center-hub { width: 72px; height: 72px; font-size: 0.72rem; }
-            .center-hub i { font-size: 0.95rem; }
-            .btn-gold-primary { padding: 12px 26px; font-size: 0.92rem; }
+            :root { --card-w: 156px; --card-h: 214px; --card-gap: 12px; }
+            .btn-gold-primary { padding: 12px 26px; font-size: 0.9rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .wheel-halo, .center-hub.pulse::after, .eq-bars span { animation: none; }
+            #sparksCanvas { display: none; }
+            .eq-bars span { animation: none; }
         }
     </style>
 </head>
 <body>
-    <div class="ambient-grid"></div>
+    <div class="udaan-beams"></div>
+    <canvas id="sparksCanvas" aria-hidden="true"></canvas>
 
     <!-- Header -->
     <header class="app-header">
         <div class="brand-wrap">
-            <img src="images/logo_transparent.png" alt="InCredit Logo" class="brand-logo" onerror="this.style.display='none'">
+            <img src="images/logo_transparent.png" alt="InCredit Solutions Logo" class="brand-logo" onerror="this.style.display='none'">
             <span class="progress-pill" id="progressPill">
                 <span class="dot"></span>
                 <span id="progressText">0 / 0 Awarded</span>
             </span>
         </div>
 
-        <div>
-            <h1 class="brand-title">InCredit Awards 2025</h1>
-            <div class="header-subtitle">Annual Excellence Celebration</div>
+        <div class="brand-center">
+            <div class="brand-eyebrow">InCredit Solutions Presents</div>
+            <h1 class="brand-title">UDAAN AWARDS 2026</h1>
         </div>
 
         <div class="header-actions">
@@ -989,44 +966,27 @@ if ($result && $result->num_rows > 0) {
         </div>
     </header>
 
-    <!-- Main Wheel Stage -->
+    <!-- Main Horizontal Photo Reel Stage -->
     <main class="stage">
-        <div class="wheel-shell">
-            <div class="wheel-halo"></div>
+        <div class="stage-caption" id="stageCaption">Next Grand Winner Spotlight</div>
 
-            <!-- Pointer stays fixed at 12 o'clock -->
-            <div class="pointer-wrap" id="pointerWrap" aria-hidden="true">
-                <svg class="pointer-svg" viewBox="0 0 46 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="ptrGrad" x1="23" y1="2" x2="23" y2="54" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#ff6b6b"/>
-                            <stop offset="55%" stop-color="#d63031"/>
-                            <stop offset="100%" stop-color="#8b1414"/>
-                        </linearGradient>
-                        <linearGradient id="ptrRim" x1="23" y1="0" x2="23" y2="56" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#f7e191"/>
-                            <stop offset="100%" stop-color="#9f7c1f"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M23 53L5 12C4.2 10.2 5.5 8 7.5 8H38.5C40.5 8 41.8 10.2 41 12L23 53Z" fill="url(#ptrGrad)" stroke="url(#ptrRim)" stroke-width="2.5"/>
-                    <circle cx="23" cy="14" r="5" fill="#f7e191" stroke="#8b1414" stroke-width="1.5"/>
-                </svg>
-            </div>
+        <div class="reel-shell">
+            <div class="needle top" id="needleTop" aria-hidden="true"></div>
+            <div class="needle bottom" id="needleBottom" aria-hidden="true"></div>
 
-            <canvas id="canvas" width="760" height="760"></canvas>
+            <div class="reel-viewport" id="reelViewport">
+                <div class="center-line" aria-hidden="true"></div>
+                <div class="center-spotlight" id="centerSpotlight" aria-hidden="true"></div>
+                <div class="reel-track" id="reelTrack"></div>
 
-            <button class="center-hub pulse" id="centerSpinBtn" onclick="spinWheel()" aria-label="Spin the wheel">
-                <i class="fas fa-play"></i>
-                <span>Spin</span>
-            </button>
-
-            <div class="empty-state" id="emptyState">
-                <div class="trophy-ring"><i class="fas fa-crown"></i></div>
-                <h3 id="emptyStateTitle">All Awards Presented!</h3>
-                <p id="emptyStateDesc">Every nominee has been crowned. You can review all winners in the Hall of Fame or start a fresh round.</p>
-                <div class="d-flex" style="gap:10px;">
-                    <button class="icon-btn gold-outline" onclick="toggleDrawer()"><i class="fas fa-trophy"></i> View Winners</button>
-                    <button class="btn-gold-primary" style="padding:9px 20px; font-size:0.82rem;" onclick="openResetModal()"><i class="fas fa-redo"></i> Reset</button>
+                <div class="empty-state" id="emptyState">
+                    <div class="trophy-ring"><i class="fas fa-crown"></i></div>
+                    <h3 id="emptyStateTitle">All Awards Presented!</h3>
+                    <p id="emptyStateDesc">Every nominee has taken flight at Udaan Awards 2026. Review winners in the Hall of Fame or reset for another round.</p>
+                    <div class="d-flex" style="gap:10px;">
+                        <button class="icon-btn gold-outline" onclick="toggleDrawer()"><i class="fas fa-trophy"></i> View Winners</button>
+                        <button class="btn-gold-primary" style="padding:10px 24px; font-size:0.84rem;" onclick="openResetModal()"><i class="fas fa-redo"></i> Reset</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1034,12 +994,14 @@ if ($result && $result->num_rows > 0) {
 
     <!-- Bottom Action Dock -->
     <footer class="action-dock">
-        <button class="btn-gold-primary" id="dockSpinBtn" onclick="spinWheel()">
-            <i class="fas fa-sync-alt"></i>
-            <span id="dockSpinLabel">Spin &amp; Reveal</span>
-        </button>
+        <div class="dock-row">
+            <button class="btn-gold-primary" id="rollBtn" onclick="startReel()">
+                <i class="fas fa-play"></i>
+                <span id="rollBtnLabel">Roll &amp; Reveal Winner</span>
+            </button>
+        </div>
         <div class="shortcut-hint">
-            <span><span class="kbd">Space</span>Spin</span>
+            <span><span class="kbd">Space</span>Roll Reel</span>
             <span><span class="kbd">H</span>Hall of Fame</span>
             <span><span class="kbd">M</span>Mute</span>
             <span><span class="kbd">F</span>Fullscreen</span>
@@ -1091,7 +1053,7 @@ if ($result && $result->num_rows > 0) {
                         </div>
                         <div class="col-lg-6 pl-lg-5">
                             <div class="winner-badge-wrap">
-                                <span class="winner-badge-label"><i class="fas fa-crown"></i> Grand Winner</span>
+                                <span class="winner-badge-label"><i class="fas fa-crown"></i> Udaan 2026 Winner</span>
                             </div>
                             <div id="winnerName" class="winner-name"></div>
 
@@ -1106,7 +1068,7 @@ if ($result && $result->num_rows > 0) {
                                     <span>Download</span>
                                 </a>
                                 <button id="revealAwardBtn" class="btn-reveal" type="button">
-                                    <i class="fas fa-sparkles fa-star"></i>
+                                    <i class="fas fa-star"></i>
                                     <span>Reveal Award</span>
                                 </button>
                             </div>
@@ -1131,7 +1093,7 @@ if ($result && $result->num_rows > 0) {
             <div class="modal-content p-4 text-center">
                 <div class="mb-3" style="font-size:2rem; color:#ff9c9c;"><i class="fas fa-exclamation-triangle"></i></div>
                 <h5 class="font-weight-bold mb-2">Reset All Winners?</h5>
-                <p class="small mb-4" style="color:var(--text-muted);">This clears the Hall of Fame from this browser and puts all nominees back on the wheel.</p>
+                <p class="small mb-4" style="color:var(--text-muted);">This clears the Hall of Fame from this browser and puts all nominees back on the reel.</p>
                 <div class="d-flex" style="gap:10px;">
                     <button type="button" class="icon-btn flex-fill" data-dismiss="modal">Cancel</button>
                     <button type="button" class="btn-danger-soft flex-fill" style="height:38px;" onclick="confirmReset()">Reset</button>
@@ -1142,8 +1104,9 @@ if ($result && $result->num_rows > 0) {
 
     <div class="app-toast" id="appToast"></div>
 
-    <audio id="tickSound" src="sounds/tick.mp3" preload="auto"></audio>
-    <audio id="winSound" src="sounds/win.mp3" preload="auto"></audio>
+    <!-- Existing MP3s kept as optional fallback -->
+    <audio id="tickSoundFallback" src="sounds/tick.mp3" preload="auto"></audio>
+    <audio id="winSoundFallback" src="sounds/win.mp3" preload="auto"></audio>
 
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -1160,38 +1123,209 @@ if ($result && $result->num_rows > 0) {
         let activeEmployees = [];
         let winnerMusic = new Audio();
         let isMuted = false;
-        let isSpinning = false;
+        let isRolling = false;
         let isModalOpen = false;
-        let startAngle = 0;
-        const employeeImages = {};
+        let currentOffset = 0;
 
-        const tickSound = document.getElementById('tickSound');
-        const winSound = document.getElementById('winSound');
-        const pointerWrap = document.getElementById('pointerWrap');
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        const CX = canvas.width / 2;
-        const CY = canvas.height / 2;
-        const OUTER_R = canvas.width / 2 - 14;
+        const tickFallback = document.getElementById('tickSoundFallback');
+        const winFallback = document.getElementById('winSoundFallback');
+        const reelViewport = document.getElementById('reelViewport');
+        const reelTrack = document.getElementById('reelTrack');
+        const centerSpotlight = document.getElementById('centerSpotlight');
+        const needleTop = document.getElementById('needleTop');
+        const needleBottom = document.getElementById('needleBottom');
 
-        // Slice palette: luxurious obsidian alternating with warm bronze-tinted charcoal
-        const sliceColors = [
-            '#121218',
-            '#1e1a12',
-            '#151822',
-            '#201b14'
-        ];
+        // ============================================================
+        // Web Audio API Sound Engine (Metallic Tick, Brass Bell, Chime)
+        // ============================================================
+        let audioCtx = null;
+        function ensureAudioCtx() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+            return audioCtx;
+        }
 
-        // Preload images safely
-        allEmployees.forEach(emp => {
-            if (!emp.photo) return;
-            const img = new Image();
-            img.src = "images/" + encodeURIComponent(emp.photo).replace(/%2F/g, '/');
-            img.onload = () => {
-                employeeImages[normalizeId(emp.id)] = img;
-                drawWheel();
-            };
-        });
+        function playTickSound(speedRatio = 0.5) {
+            if (isMuted) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) {
+                tickFallback.currentTime = 0;
+                tickFallback.play().catch(() => {});
+                return;
+            }
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            const baseFreq = 680 + speedRatio * 420;
+            osc.frequency.setValueAtTime(baseFreq, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.038);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.14 + speedRatio * 0.06, now + 0.004);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.05);
+        }
+
+        function playLaunchWhoosh() {
+            if (isMuted) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const bufferSize = Math.floor(ctx.sampleRate * 0.5);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(240, now);
+            filter.frequency.exponentialRampToValueAtTime(1400, now + 0.35);
+            filter.Q.value = 1.6;
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(now);
+        }
+
+        function playBellDing() {
+            if (isMuted) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) {
+                winFallback.currentTime = 0;
+                winFallback.play().catch(() => {});
+                return;
+            }
+            const now = ctx.currentTime;
+            // Resonant brass/crystal bell overtones
+            const partials = [
+                { freq: 880, amp: 0.24, decay: 2.6 },
+                { freq: 1760, amp: 0.14, decay: 1.9 },
+                { freq: 2637, amp: 0.10, decay: 1.35 },
+                { freq: 3520, amp: 0.055, decay: 0.9 },
+                { freq: 1318.5, amp: 0.09, decay: 2.1 }
+            ];
+            partials.forEach(p => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(p.freq, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(p.amp, now + 0.008);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + p.decay + 0.05);
+            });
+        }
+
+        function playCelebrationChime() {
+            if (isMuted) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime + 0.12;
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5]; // Warm C major ascending fanfare
+            notes.forEach((freq, i) => {
+                const t = now + i * 0.095;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(0.11, t + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t);
+                osc.stop(t + 1.45);
+            });
+        }
+
+        function playRevealSparkle() {
+            if (isMuted) return;
+            const ctx = ensureAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            [659.25, 987.77, 1318.5, 1567.98].forEach((freq, i) => {
+                const t = now + i * 0.06;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.linearRampToValueAtTime(0.09, t + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(t);
+                osc.stop(t + 0.95);
+            });
+        }
+
+        // ============================================================
+        // Subtle Soaring Gold Sparks ("Udaan" Ambient Particles)
+        // ============================================================
+        (function initSparks() {
+            const c = document.getElementById('sparksCanvas');
+            if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ctx = c.getContext('2d');
+            let w, h;
+            const resize = () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; };
+            resize();
+            window.addEventListener('resize', resize);
+
+            const sparks = Array.from({ length: 38 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.9 + 0.6,
+                vy: -(Math.random() * 0.35 + 0.14),
+                vx: (Math.random() - 0.5) * 0.18,
+                alpha: Math.random() * 0.5 + 0.18
+            }));
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                sparks.forEach(s => {
+                    s.y += s.vy;
+                    s.x += s.vx;
+                    if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+                    if (s.x < -10) s.x = w + 10;
+                    if (s.x > w + 10) s.x = -10;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(247, 225, 145, ${s.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ============================================================
+        // Helpers & UI Sync
+        // ============================================================
+        function getMetrics() {
+            const cs = getComputedStyle(document.documentElement);
+            const cardW = parseFloat(cs.getPropertyValue('--card-w')) || 220;
+            const gap = parseFloat(cs.getPropertyValue('--card-gap')) || 20;
+            return { cardW, gap, stride: cardW + gap };
+        }
 
         function refreshActive() {
             activeEmployees = allEmployees.filter(emp => !winnerIds.includes(normalizeId(emp.id)));
@@ -1203,12 +1337,72 @@ if ($result && $result->num_rows > 0) {
             })[m]);
         }
 
+        function photoUrlFor(emp) {
+            return emp.photo ? `images/${encodeURIComponent(emp.photo).replace(/%2F/g, '/')}` : '';
+        }
+
+        function getInitials(name) {
+            return String(name || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+        }
+
         function showToast(msg) {
             const el = document.getElementById('appToast');
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function createCardHTML(emp, idx) {
+            const url = photoUrlFor(emp);
+            const initials = escapeHtml(getInitials(emp.name));
+            const safeName = escapeHtml(emp.name);
+            const imgBlock = url
+                ? `<img src="${url}" alt="${safeName}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                   <div class="nominee-card-fallback" style="display:none;">${initials}</div>`
+                : `<div class="nominee-card-fallback">${initials}</div>`;
+            return `
+                <div class="nominee-card" data-idx="${idx}" data-id="${escapeHtml(normalizeId(emp.id))}">
+                    ${imgBlock}
+                    <div class="nominee-card-overlay">
+                        <div class="nominee-card-name">${safeName}</div>
+                    </div>
+                </div>`;
+        }
+
+        function centerCardAtIndex(index) {
+            const { cardW, stride } = getMetrics();
+            const vpCenter = reelViewport.clientWidth / 2;
+            return vpCenter - (index * stride + cardW / 2);
+        }
+
+        function renderIdleReel() {
+            refreshActive();
+            centerSpotlight.classList.remove('locked');
+            if (activeEmployees.length === 0) {
+                reelTrack.innerHTML = '';
+                reelTrack.style.transform = 'translate3d(0,0,0)';
+                return;
+            }
+            const pool = shuffle(activeEmployees);
+            const displayList = [];
+            const minCards = Math.max(18, pool.length * 2);
+            while (displayList.length < minCards) {
+                displayList.push(...shuffle(pool));
+            }
+            reelTrack.innerHTML = displayList.map((e, i) => createCardHTML(e, i)).join('');
+            const startIdx = Math.floor(displayList.length / 2);
+            currentOffset = centerCardAtIndex(startIdx);
+            reelTrack.style.transform = `translate3d(${currentOffset}px, 0, 0)`;
         }
 
         function updateUI() {
@@ -1223,51 +1417,47 @@ if ($result && $result->num_rows > 0) {
             document.getElementById('statRemaining').textContent = remaining;
 
             const emptyState = document.getElementById('emptyState');
-            const centerBtn = document.getElementById('centerSpinBtn');
-            const dockBtn = document.getElementById('dockSpinBtn');
+            const rollBtn = document.getElementById('rollBtn');
+            const caption = document.getElementById('stageCaption');
 
             if (total === 0) {
                 emptyState.classList.add('show');
                 document.getElementById('emptyStateTitle').textContent = 'No Nominees Yet';
-                document.getElementById('emptyStateDesc').textContent = 'Add award entries from the Manage panel to light up the wheel.';
-                centerBtn.disabled = true;
-                centerBtn.classList.remove('pulse');
-                dockBtn.disabled = true;
+                document.getElementById('emptyStateDesc').textContent = 'Add award entries from the Manage panel to launch the Udaan Awards 2026 reel.';
+                rollBtn.disabled = true;
+                caption.textContent = 'Awaiting Nominees';
             } else if (remaining === 0) {
                 emptyState.classList.add('show');
                 document.getElementById('emptyStateTitle').textContent = 'All Awards Presented!';
-                document.getElementById('emptyStateDesc').textContent = 'Every nominee has been crowned. Review winners in the Hall of Fame or reset to start again.';
-                centerBtn.disabled = true;
-                centerBtn.classList.remove('pulse');
-                dockBtn.disabled = true;
+                document.getElementById('emptyStateDesc').textContent = 'Every nominee has taken flight at Udaan Awards 2026. Review winners in the Hall of Fame or reset for another round.';
+                rollBtn.disabled = true;
+                caption.textContent = 'Celebration Complete';
             } else {
                 emptyState.classList.remove('show');
-                centerBtn.disabled = isSpinning;
-                dockBtn.disabled = isSpinning;
-                centerBtn.classList.toggle('pulse', !isSpinning);
+                rollBtn.disabled = isRolling;
+                caption.textContent = `${remaining} Nominee${remaining === 1 ? '' : 's'} Remaining`;
             }
 
-            // Hall of Fame list
+            // Hall of Fame drawer list
             const list = document.getElementById('winnersList');
             if (awarded === 0) {
                 list.innerHTML = `
                     <div class="hof-empty">
                         <i class="fas fa-award d-block"></i>
                         <div class="font-weight-semibold mb-1" style="color:var(--text-primary);">No winners yet</div>
-                        <div class="small">Spin the wheel to crown the first awardee.</div>
+                        <div class="small">Roll the reel to crown the first Udaan 2026 winner.</div>
                     </div>`;
             } else {
                 list.innerHTML = winnerIds.map((id, idx) => {
                     const emp = allEmployees.find(e => normalizeId(e.id) === id);
                     if (!emp) return '';
-                    const photoSrc = emp.photo ? `images/${encodeURIComponent(emp.photo).replace(/%2F/g, '/')}` : '';
                     return `
                         <div class="winner-item" onclick="openWinnerInfo('${escapeHtml(id)}')">
                             <div class="winner-item-rank">#${idx + 1}</div>
-                            <img src="${photoSrc}" alt="${escapeHtml(emp.name)}" class="winner-item-avatar" onerror="this.style.visibility='hidden'">
+                            <img src="${photoUrlFor(emp)}" alt="${escapeHtml(emp.name)}" class="winner-item-avatar" onerror="this.style.visibility='hidden'">
                             <div class="winner-item-meta">
                                 <div class="winner-item-name">${escapeHtml(emp.name)}</div>
-                                <div class="winner-item-award">${escapeHtml(emp.award_title || 'Award Winner')}</div>
+                                <div class="winner-item-award">${escapeHtml(emp.award_title || 'Udaan 2026 Winner')}</div>
                             </div>
                             <i class="fas fa-chevron-right" style="color:var(--text-muted); font-size:0.72rem;"></i>
                         </div>`;
@@ -1275,199 +1465,110 @@ if ($result && $result->num_rows > 0) {
             }
         }
 
-        function drawCoverImage(img, x, y, r) {
-            const iw = img.naturalWidth || img.width;
-            const ih = img.naturalHeight || img.height;
-            if (!iw || !ih) return;
-            const scale = Math.max((r * 2) / iw, (r * 2) / ih);
-            const sw = (r * 2) / scale;
-            const sh = (r * 2) / scale;
-            const sx = (iw - sw) / 2;
-            const sy = (ih - sh) / 2;
-            ctx.drawImage(img, sx, sy, sw, sh, x - r, y - r, r * 2, r * 2);
+        function pulseNeedles() {
+            needleTop.classList.add('tick');
+            needleBottom.classList.add('tick');
+            clearTimeout(window.__needleTimer);
+            window.__needleTimer = setTimeout(() => {
+                needleTop.classList.remove('tick');
+                needleBottom.classList.remove('tick');
+            }, 65);
         }
 
-        function getInitials(name) {
-            return String(name || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
-        }
-
-        function drawWheel() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            refreshActive();
-
-            // Outer dark ring base
-            ctx.beginPath();
-            ctx.arc(CX, CY, OUTER_R + 10, 0, Math.PI * 2);
-            ctx.fillStyle = '#09090d';
-            ctx.fill();
-
-            if (activeEmployees.length === 0) return;
-
-            const n = activeEmployees.length;
-            const sliceAngle = (2 * Math.PI) / n;
-
-            // Dynamically scale avatar and text so high nominee counts never overlap
-            const chordAtAvatar = 2 * (OUTER_R - 58) * Math.sin(sliceAngle / 2);
-            const avatarR = Math.max(15, Math.min(34, chordAtAvatar * 0.42));
-            const avatarDist = OUTER_R - avatarR - 18;
-            const nameFontSize = n > 20 ? 12 : n > 14 ? 13.5 : n > 8 ? 15.5 : 17;
-            const maxTextDist = avatarDist - avatarR - 12;
-
-            activeEmployees.forEach((emp, i) => {
-                const a0 = startAngle + i * sliceAngle;
-                const a1 = a0 + sliceAngle;
-                const mid = a0 + sliceAngle / 2;
-
-                // Slice fill with subtle radial depth
-                const grad = ctx.createRadialGradient(CX, CY, 45, CX, CY, OUTER_R);
-                const base = sliceColors[i % sliceColors.length];
-                grad.addColorStop(0, '#0a0a0e');
-                grad.addColorStop(0.55, base);
-                grad.addColorStop(1, i % 2 === 0 ? '#1c1912' : '#241f14');
-
-                ctx.beginPath();
-                ctx.moveTo(CX, CY);
-                ctx.arc(CX, CY, OUTER_R, a0, a1);
-                ctx.closePath();
-                ctx.fillStyle = grad;
-                ctx.fill();
-
-                ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
-                ctx.lineWidth = 1.6;
-                ctx.stroke();
-
-                // Avatar & Name
-                ctx.save();
-                ctx.translate(CX, CY);
-                ctx.rotate(mid);
-
-                const img = employeeImages[normalizeId(emp.id)];
-                if (n <= 32) {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.arc(avatarDist, 0, avatarR, 0, Math.PI * 2);
-                    ctx.clip();
-                    if (img) {
-                        drawCoverImage(img, avatarDist, 0, avatarR);
-                    } else {
-                        ctx.fillStyle = '#262118';
-                        ctx.fillRect(avatarDist - avatarR, -avatarR, avatarR * 2, avatarR * 2);
-                        ctx.fillStyle = '#f5dc84';
-                        ctx.font = `700 ${Math.max(10, avatarR * 0.6)}px Poppins`;
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(getInitials(emp.name), avatarDist, 1);
-                    }
-                    ctx.restore();
-
-                    ctx.beginPath();
-                    ctx.arc(avatarDist, 0, avatarR, 0, Math.PI * 2);
-                    ctx.strokeStyle = '#d4af37';
-                    ctx.lineWidth = 2;
-                    ctx.stroke();
-                }
-
-                // First name label
-                ctx.fillStyle = '#f8f5ec';
-                ctx.font = `600 ${nameFontSize}px Poppins`;
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'middle';
-                ctx.shadowColor = 'rgba(0,0,0,0.85)';
-                ctx.shadowBlur = 4;
-                const firstName = String(emp.name || '').trim().split(/\s+/)[0];
-                const truncated = firstName.length > 11 ? firstName.slice(0, 10) + '…' : firstName;
-                ctx.fillText(truncated, n <= 32 ? maxTextDist : OUTER_R - 22, 0);
-                ctx.restore();
-            });
-
-            // Metallic outer rim pegs
-            for (let i = 0; i < n; i++) {
-                const pegAngle = startAngle + i * sliceAngle;
-                const px = CX + Math.cos(pegAngle) * OUTER_R;
-                const py = CY + Math.sin(pegAngle) * OUTER_R;
-                ctx.beginPath();
-                ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#f5dc84';
-                ctx.fill();
-                ctx.strokeStyle = '#6f5414';
-                ctx.lineWidth = 1.2;
-                ctx.stroke();
-            }
-
-            // Outer gold bezel ring
-            ctx.beginPath();
-            ctx.arc(CX, CY, OUTER_R, 0, Math.PI * 2);
-            ctx.strokeStyle = '#d4af37';
-            ctx.lineWidth = 4;
-            ctx.stroke();
-
-            // Subtle inner shadow ring behind hub
-            ctx.beginPath();
-            ctx.arc(CX, CY, 60, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-        }
-
-        function triggerTick() {
-            pointerWrap.classList.add('tick');
-            clearTimeout(window.__tickTimer);
-            window.__tickTimer = setTimeout(() => pointerWrap.classList.remove('tick'), 70);
-
-            if (!isMuted) {
-                tickSound.currentTime = 0;
-                tickSound.play().catch(() => {});
-            }
-        }
-
-        function spinWheel() {
-            if (isSpinning || isModalOpen) return;
+        // ============================================================
+        // Horizontal Photo Reel Animation (Single Dramatic Pass ~7.5s)
+        // ============================================================
+        function startReel() {
+            if (isRolling || isModalOpen) return;
             refreshActive();
             if (activeEmployees.length === 0) return;
 
+            ensureAudioCtx();
             toggleDrawer(false);
-            isSpinning = true;
-            document.getElementById('centerSpinBtn').disabled = true;
-            document.getElementById('centerSpinBtn').classList.remove('pulse');
-            document.getElementById('dockSpinBtn').disabled = true;
-            document.getElementById('dockSpinLabel').textContent = 'Spinning…';
+            isRolling = true;
+            centerSpotlight.classList.remove('locked');
+            document.getElementById('rollBtn').disabled = true;
+            document.getElementById('rollBtnLabel').textContent = 'Rolling…';
+            document.getElementById('stageCaption').textContent = 'Selecting Next Grand Winner…';
 
-            const n = activeEmployees.length;
-            const sliceAngle = (2 * Math.PI) / n;
+            // Choose winner randomly from remaining nominees
+            const winner = activeEmployees[Math.floor(Math.random() * activeEmployees.length)];
 
-            // Smooth easing spin with guaranteed dramatic rotations
-            const duration = 5600 + Math.random() * 1400;
-            const extraSpins = (6 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
-            const randomOffset = Math.random() * 2 * Math.PI;
-            const initialAngle = startAngle;
-            const totalDelta = extraSpins + randomOffset;
+            // Build long dramatic strip with winner placed at winnerIndex
+            const totalBefore = 58 + Math.floor(Math.random() * 14);
+            const trailingBuffer = 10;
+            const strip = [];
 
+            while (strip.length < totalBefore) {
+                strip.push(...shuffle(activeEmployees));
+            }
+            strip.length = totalBefore;
+
+            const winnerIndex = strip.length;
+            strip.push(winner);
+
+            const tailPool = activeEmployees.length > 1
+                ? activeEmployees.filter(e => normalizeId(e.id) !== normalizeId(winner.id))
+                : activeEmployees;
+            while (strip.length < winnerIndex + 1 + trailingBuffer) {
+                strip.push(...shuffle(tailPool));
+            }
+            strip.length = winnerIndex + 1 + trailingBuffer;
+
+            reelTrack.innerHTML = strip.map((e, i) => createCardHTML(e, i)).join('');
+
+            const { stride, cardW } = getMetrics();
+            const startIndex = 4;
+            const startX = centerCardAtIndex(startIndex);
+            // Subtle near-miss tease offset inside card margin, then snaps dead-center
+            const teaseSign = Math.random() > 0.5 ? 1 : -1;
+            const teaseOffset = teaseSign * (cardW * 0.28);
+            const exactEndX = centerCardAtIndex(winnerIndex);
+            const teaseEndX = exactEndX + teaseOffset;
+
+            const duration = 7200;
             const startTime = performance.now();
-            let lastSector = Math.floor(((1.5 * Math.PI - startAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) / sliceAngle);
+            let lastCardIdx = startIndex;
 
-            function easeOutQuint(t) {
-                return 1 - Math.pow(1 - t, 5);
+            playLaunchWhoosh();
+
+            function easeOutExpoish(t) {
+                return 1 - Math.pow(1 - t, 4.6);
             }
 
             function animate(now) {
                 const elapsed = now - startTime;
                 const progress = Math.min(elapsed / duration, 1);
-                startAngle = initialAngle + totalDelta * easeOutQuint(progress);
 
-                const currentSector = Math.floor((((1.5 * Math.PI - startAngle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / sliceAngle);
-                if (currentSector !== lastSector) {
-                    lastSector = currentSector;
-                    triggerTick();
+                // Phase 1 (0 -> 0.88): Dramatic deceleration to subtle near-miss
+                // Phase 2 (0.88 -> 1.0): Crisp slow-motion lock right onto winner center
+                let x;
+                if (progress < 0.88) {
+                    const p1 = progress / 0.88;
+                    x = startX + (teaseEndX - startX) * easeOutExpoish(p1);
+                } else {
+                    const p2 = (progress - 0.88) / 0.12;
+                    const smooth = 1 - Math.pow(1 - p2, 3);
+                    x = teaseEndX + (exactEndX - teaseEndX) * smooth;
                 }
 
-                drawWheel();
+                currentOffset = x;
+                reelTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+
+                // Calculate which card is crossing the center needle
+                const vpCenter = reelViewport.clientWidth / 2;
+                const centerIdx = Math.round((vpCenter - x - cardW / 2) / stride);
+                if (centerIdx !== lastCardIdx) {
+                    lastCardIdx = centerIdx;
+                    const speedRatio = Math.max(0, 1 - progress);
+                    playTickSound(speedRatio);
+                    pulseNeedles();
+                }
 
                 if (progress < 1) {
                     requestAnimationFrame(animate);
                 } else {
-                    isSpinning = false;
-                    document.getElementById('dockSpinLabel').textContent = 'Spin & Reveal';
-                    showWinner();
+                    finalizeWinner(winner, winnerIndex);
                 }
             }
 
@@ -1476,46 +1577,43 @@ if ($result && $result->num_rows > 0) {
 
         function fireConfetti(intensity = 1) {
             if (typeof confetti !== 'function') return;
-            const colors = ['#f5dc84', '#d4af37', '#ffffff', '#ff9f43'];
-            confetti({
-                particleCount: Math.round(160 * intensity),
-                spread: 95,
-                origin: { y: 0.52 },
-                colors
-            });
+            const colors = ['#fff0b3', '#f7e191', '#d4af37', '#ffffff', '#ffad42'];
+            confetti({ particleCount: Math.round(160 * intensity), spread: 100, origin: { y: 0.5 }, colors });
             setTimeout(() => {
-                confetti({ particleCount: Math.round(80 * intensity), angle: 60, spread: 60, origin: { x: 0, y: 0.6 }, colors });
-                confetti({ particleCount: Math.round(80 * intensity), angle: 120, spread: 60, origin: { x: 1, y: 0.6 }, colors });
+                confetti({ particleCount: Math.round(80 * intensity), angle: 60, spread: 62, origin: { x: 0, y: 0.62 }, colors });
+                confetti({ particleCount: Math.round(80 * intensity), angle: 120, spread: 62, origin: { x: 1, y: 0.62 }, colors });
             }, 220);
         }
 
-        function showWinner() {
-            tickSound.pause();
-            tickSound.currentTime = 0;
+        function finalizeWinner(winner, winnerIndex) {
+            // Highlight winning card & dim neighbors
+            reelTrack.querySelectorAll('.nominee-card').forEach(card => {
+                const idx = Number(card.getAttribute('data-idx'));
+                if (idx === winnerIndex) card.classList.add('is-winner');
+                else card.classList.add('dimmed');
+            });
 
-            refreshActive();
-            if (activeEmployees.length === 0) return;
+            centerSpotlight.classList.add('locked');
+            document.getElementById('stageCaption').textContent = `Congratulations ${winner.name}!`;
 
-            const n = activeEmployees.length;
-            const sliceAngle = (2 * Math.PI) / n;
-            const rel = (((1.5 * Math.PI - startAngle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-            const winnerIndex = Math.floor(rel / sliceAngle) % n;
-            const winner = activeEmployees[winnerIndex];
+            // Bell ding + warm celebration chime + confetti
+            playBellDing();
+            playCelebrationChime();
+            fireConfetti(1);
+
             const wId = normalizeId(winner.id);
-
             if (!winnerIds.includes(wId)) {
                 winnerIds.push(wId);
                 localStorage.setItem('winners', JSON.stringify(winnerIds));
             }
 
-            if (!isMuted) {
-                winSound.currentTime = 0;
-                winSound.play().catch(() => {});
-            }
-
-            updateUI();
-            openWinnerInfo(wId);
-            fireConfetti(1);
+            // Hold spotlight pause so audience cheers before opening modal
+            setTimeout(() => {
+                isRolling = false;
+                document.getElementById('rollBtnLabel').textContent = 'Roll & Reveal Winner';
+                updateUI();
+                openWinnerInfo(wId);
+            }, 1250);
         }
 
         function setSongBtnPlaying(playing) {
@@ -1543,13 +1641,13 @@ if ($result && $result->num_rows > 0) {
             document.getElementById('hiddenAwardInfo').classList.remove('show');
             document.getElementById('revealAwardBtn').style.display = 'inline-flex';
             document.getElementById('winnerName').textContent = winner.name || 'Winner';
-            document.getElementById('winnerAward').textContent = winner.award_title || 'Excellence Award';
-            document.getElementById('winnerDesc').textContent = winner.description || 'Congratulations on this outstanding achievement!';
+            document.getElementById('winnerAward').textContent = winner.award_title || 'Udaan Excellence Award';
+            document.getElementById('winnerDesc').textContent = winner.description || 'Congratulations on this soaring achievement at Udaan Awards 2026!';
 
             const photoEl = document.getElementById('winnerPhoto');
             const videoEl = document.getElementById('winnerVideo');
             const blurBg = document.getElementById('mediaBlurBg');
-            const photoUrl = winner.photo ? `images/${encodeURIComponent(winner.photo).replace(/%2F/g, '/')}` : '';
+            const photoUrl = photoUrlFor(winner);
 
             blurBg.style.backgroundImage = photoUrl ? `url("${photoUrl}")` : 'none';
 
@@ -1565,7 +1663,7 @@ if ($result && $result->num_rows > 0) {
                 videoEl.classList.add('d-none');
             }
 
-            // Song button handling
+            // Song & Download buttons (waits for host click)
             winnerMusic.pause();
             winnerMusic.currentTime = 0;
             setSongBtnPlaying(false);
@@ -1588,9 +1686,6 @@ if ($result && $result->num_rows > 0) {
 
             musicBtn.onclick = () => {
                 if (!hasSong) return;
-                winSound.pause();
-                winSound.currentTime = 0;
-
                 if (winnerMusic.paused) {
                     const targetSrc = `songs/${encodeURIComponent(winner.song_url).replace(/%2F/g, '/')}`;
                     if (!winnerMusic.src.endsWith(targetSrc)) {
@@ -1609,7 +1704,8 @@ if ($result && $result->num_rows > 0) {
             document.getElementById('revealAwardBtn').onclick = () => {
                 document.getElementById('revealAwardBtn').style.display = 'none';
                 document.getElementById('hiddenAwardInfo').classList.add('show');
-                fireConfetti(0.75);
+                playRevealSparkle();
+                fireConfetti(0.8);
             };
 
             $('#winnerModal').modal('show');
@@ -1620,9 +1716,6 @@ if ($result && $result->num_rows > 0) {
             winnerMusic.currentTime = 0;
             setSongBtnPlaying(false);
 
-            winSound.pause();
-            winSound.currentTime = 0;
-
             const videoEl = document.getElementById('winnerVideo');
             videoEl.pause();
             videoEl.src = '';
@@ -1630,7 +1723,7 @@ if ($result && $result->num_rows > 0) {
             $('#winnerModal').modal('hide');
             isModalOpen = false;
             updateUI();
-            drawWheel();
+            renderIdleReel();
         }
 
         function toggleDrawer(force) {
@@ -1651,15 +1744,15 @@ if ($result && $result->num_rows > 0) {
             winnerIds = [];
             $('#resetModal').modal('hide');
             updateUI();
-            drawWheel();
+            renderIdleReel();
             showToast('All winners reset');
         }
 
         function toggleMute() {
             isMuted = !isMuted;
             winnerMusic.muted = isMuted;
-            winSound.muted = isMuted;
-            tickSound.muted = isMuted;
+            tickFallback.muted = isMuted;
+            winFallback.muted = isMuted;
 
             const btn = document.getElementById('muteBtn');
             btn.classList.toggle('active', isMuted);
@@ -1672,27 +1765,25 @@ if ($result && $result->num_rows > 0) {
         function toggleFullscreen() {
             const icon = document.querySelector('#fullscreenBtn i');
             if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().then(() => {
-                    icon.className = 'fas fa-compress';
-                }).catch(() => {});
+                document.documentElement.requestFullscreen().then(() => { icon.className = 'fas fa-compress'; }).catch(() => {});
             } else {
-                document.exitFullscreen().then(() => {
-                    icon.className = 'fas fa-expand';
-                }).catch(() => {});
+                document.exitFullscreen().then(() => { icon.className = 'fas fa-expand'; }).catch(() => {});
             }
         }
 
         document.addEventListener('fullscreenchange', () => {
-            const icon = document.querySelector('#fullscreenBtn i');
-            icon.className = document.fullscreenElement ? 'fas fa-compress' : 'fas fa-expand';
+            document.querySelector('#fullscreenBtn i').className = document.fullscreenElement ? 'fas fa-compress' : 'fas fa-expand';
         });
 
-        // Keyboard shortcuts for smooth live-event hosting
+        window.addEventListener('resize', () => {
+            if (!isRolling && !isModalOpen) renderIdleReel();
+        });
+
         document.addEventListener('keydown', (e) => {
             if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
             if (e.code === 'Space' && !isModalOpen) {
                 e.preventDefault();
-                spinWheel();
+                startReel();
             } else if (e.key === 'Escape') {
                 if (isModalOpen) closeModal();
                 else toggleDrawer(false);
@@ -1705,12 +1796,11 @@ if ($result && $result->num_rows > 0) {
             }
         });
 
-        // Reset song button icon when song ends naturally
         winnerMusic.addEventListener('ended', () => setSongBtnPlaying(false));
 
         $(document).ready(() => {
             updateUI();
-            drawWheel();
+            renderIdleReel();
         });
     </script>
 </body>
