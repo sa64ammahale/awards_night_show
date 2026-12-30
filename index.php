@@ -424,6 +424,9 @@ if ($result && $result->num_rows > 0) {
             object-fit: cover;
             object-position: center top;
             display: block;
+            filter: blur(11px) saturate(1.1) brightness(0.88);
+            transform: scale(1.08);
+            transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .nominee-card-fallback {
@@ -437,6 +440,8 @@ if ($result && $result->num_rows > 0) {
             font-family: 'Playfair Display', serif;
             font-size: 3rem;
             font-weight: 700;
+            filter: blur(14px);
+            transition: filter 0.65s ease;
         }
 
         .nominee-card-overlay {
@@ -459,17 +464,84 @@ if ($result && $result->num_rows > 0) {
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            filter: blur(8px);
+            opacity: 0.7;
+            user-select: none;
+            transition: filter 0.55s ease, opacity 0.55s ease;
         }
 
+        /* Subtle mystery lock badge on blurred cards */
+        .nominee-card::after {
+            content: "\f023";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 10, 14, 0.52);
+            border: 1px solid rgba(247, 225, 145, 0.38);
+            color: rgba(247, 225, 145, 0.8);
+            font-size: 0.95rem;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            pointer-events: none;
+            opacity: 0.85;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Winning card smoothly unblurs into crystal-clear focus */
         .nominee-card.is-winner {
             border-color: var(--gold-bright);
-            box-shadow: 0 0 38px rgba(247, 225, 145, 0.55);
-            transform: scale(1.03);
+            box-shadow: 0 0 42px rgba(247, 225, 145, 0.65);
+            transform: scale(1.04);
             z-index: 9;
         }
 
+        .nominee-card.is-winner::after {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(1.4);
+        }
+
+        .nominee-card.is-winner img {
+            filter: blur(0) saturate(1.05) brightness(1);
+            transform: scale(1);
+        }
+
+        .nominee-card.is-winner .nominee-card-fallback {
+            filter: blur(0);
+        }
+
+        .nominee-card.is-winner .nominee-card-name {
+            filter: blur(0);
+            opacity: 1;
+            user-select: auto;
+        }
+
         .nominee-card.dimmed {
-            filter: brightness(0.38) saturate(0.6);
+            filter: brightness(0.32) saturate(0.5);
+        }
+
+        .mystery-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold-bright);
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
         }
 
         /* Empty / Completed Overlay */
@@ -968,6 +1040,7 @@ if ($result && $result->num_rows > 0) {
 
     <!-- Main Horizontal Photo Reel Stage -->
     <main class="stage">
+        <div class="mystery-pill" id="mysteryPill"><i class="fas fa-lock"></i> <span>Mystery Mode Active</span></div>
         <div class="stage-caption" id="stageCaption">Next Grand Winner Spotlight</div>
 
         <div class="reel-shell">
@@ -1419,6 +1492,7 @@ if ($result && $result->num_rows > 0) {
             const emptyState = document.getElementById('emptyState');
             const rollBtn = document.getElementById('rollBtn');
             const caption = document.getElementById('stageCaption');
+            const mysteryPill = document.getElementById('mysteryPill');
 
             if (total === 0) {
                 emptyState.classList.add('show');
@@ -1426,16 +1500,19 @@ if ($result && $result->num_rows > 0) {
                 document.getElementById('emptyStateDesc').textContent = 'Add award entries from the Manage panel to launch the Udaan Awards 2026 reel.';
                 rollBtn.disabled = true;
                 caption.textContent = 'Awaiting Nominees';
+                mysteryPill.innerHTML = '<i class="fas fa-hourglass-start"></i> <span>Ready to Add Nominees</span>';
             } else if (remaining === 0) {
                 emptyState.classList.add('show');
                 document.getElementById('emptyStateTitle').textContent = 'All Awards Presented!';
                 document.getElementById('emptyStateDesc').textContent = 'Every nominee has taken flight at Udaan Awards 2026. Review winners in the Hall of Fame or reset for another round.';
                 rollBtn.disabled = true;
                 caption.textContent = 'Celebration Complete';
+                mysteryPill.innerHTML = '<i class="fas fa-crown"></i> <span>Event Complete</span>';
             } else {
                 emptyState.classList.remove('show');
                 rollBtn.disabled = isRolling;
                 caption.textContent = `${remaining} Nominee${remaining === 1 ? '' : 's'} Remaining`;
+                mysteryPill.innerHTML = '<i class="fas fa-lock"></i> <span>Mystery Mode Active</span>';
             }
 
             // Hall of Fame drawer list
@@ -1490,6 +1567,7 @@ if ($result && $result->num_rows > 0) {
             document.getElementById('rollBtn').disabled = true;
             document.getElementById('rollBtnLabel').textContent = 'Rolling…';
             document.getElementById('stageCaption').textContent = 'Selecting Next Grand Winner…';
+            document.getElementById('mysteryPill').innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span>Revealing Next Winner…</span>';
 
             // Choose winner randomly from remaining nominees
             const winner = activeEmployees[Math.floor(Math.random() * activeEmployees.length)];
@@ -1594,6 +1672,7 @@ if ($result && $result->num_rows > 0) {
             });
 
             centerSpotlight.classList.add('locked');
+            document.getElementById('mysteryPill').innerHTML = '<i class="fas fa-unlock"></i> <span>Winner Unlocked!</span>';
             document.getElementById('stageCaption').textContent = `Congratulations ${winner.name}!`;
 
             // Bell ding + warm celebration chime + confetti
