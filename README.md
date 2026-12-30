@@ -145,10 +145,10 @@ CREATE TABLE `employee_awards` (
 Internal event application — **Udaan Awards**.
 
 
-![Live Stage — Horizontal Photo Reel](example_images\image-1.png)
+![Live Stage — Horizontal Photo Reel](example_images/image-1.png)
 
-![Award Manager — Admin Panel](example_images\image.png)
+![Award Manager — Admin Panel](example_images/image.png)
 
-![Award - Revel](example_images\image-3.png)
+![Award - Revel](example_images/image-3.png)
 
-![Add Nominee](C:\xampp\htdocs\awards\example_images\image-2.png)
+![Add Nominee](example_images/image-2.png)
