@@ -630,6 +630,13 @@ $statusMap = [
             cursor: pointer;
         }
 
+        .btn-icon-action.play:hover,
+        .btn-icon-action.play.playing {
+            border-color: var(--gold);
+            background: var(--gold-soft);
+            color: var(--gold-bright);
+        }
+
         .btn-icon-action.download:hover {
             border-color: rgba(56, 184, 124, 0.5);
             background: rgba(56, 184, 124, 0.16);
@@ -928,7 +935,14 @@ $statusMap = [
                                 </td>
                                 <td class="text-right">
                                     <div class="d-inline-flex" style="gap:6px;">
-                                        <?php if ($hasSong): ?>
+                                        <?php if ($hasSong):
+                                            $songUrl = 'songs/' . rawurlencode($row['song_url']);
+                                        ?>
+                                        <button type="button" class="btn-icon-action play play-song-btn" title="Play song" aria-label="Play song"
+                                            data-src="<?php echo htmlspecialchars($songUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                                            data-name="<?php echo htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8'); ?>">
+                                            <i class="fas fa-play"></i>
+                                        </button>
                                         <a href="admin.php?download_song=<?php echo (int)$row['id']; ?>" class="btn-icon-action download" title="Download song" aria-label="Download song" style="text-decoration:none;">
                                             <i class="fas fa-download"></i>
                                         </a>
@@ -1107,12 +1121,77 @@ $('.edit-btn').on('click', function () {
     const mediaNotes = [];
     if ($b.data('video')) mediaNotes.push('<i class="fas fa-video text-info mr-1"></i>Video attached');
     if ($b.data('song')) {
+        const songSrc = 'songs/' + encodeURIComponent($b.data('song')).replace(/%2F/g, '/');
         const dlUrl = 'admin.php?download_song=' + encodeURIComponent($b.data('id'));
-        mediaNotes.push('<i class="fas fa-music text-success mr-1"></i>Song attached (<a href="' + dlUrl + '" style="color:#6ee7b7; text-decoration:underline;">Download</a>)');
+        mediaNotes.push(
+            '<i class="fas fa-music text-success mr-1"></i>Song attached (' +
+            '<a href="#" class="play-song-btn" data-src="' + songSrc + '" style="color:var(--gold-bright); text-decoration:underline;"><i class="fas fa-play mr-1" style="font-size:0.65rem;"></i><span>Play</span></a>' +
+            ' &nbsp;·&nbsp; ' +
+            '<a href="' + dlUrl + '" style="color:#6ee7b7; text-decoration:underline;">Download</a>)'
+        );
     }
     $('#editCurrentMedia').html(mediaNotes.length ? mediaNotes.join(' &nbsp;·&nbsp; ') : 'Currently photo only');
 
     $('#editModal').modal('show');
+});
+
+// Shared inline audio player for Play/Pause buttons
+const previewAudio = new Audio();
+let activePlaySrc = null;
+
+function resetPlayButtons() {
+    $('.play-song-btn').each(function () {
+        const $el = $(this);
+        $el.removeClass('playing').attr('title', 'Play song');
+        if ($el.hasClass('btn-icon-action')) {
+            $el.find('i').attr('class', 'fas fa-play');
+        } else {
+            $el.find('i').attr('class', 'fas fa-play mr-1');
+            $el.find('span').text('Play');
+        }
+    });
+}
+
+function setActivePlayButtons(src) {
+    $('.play-song-btn').each(function () {
+        const $el = $(this);
+        if ($el.data('src') === src) {
+            $el.addClass('playing').attr('title', 'Pause song');
+            if ($el.hasClass('btn-icon-action')) {
+                $el.find('i').attr('class', 'fas fa-pause');
+            } else {
+                $el.find('i').attr('class', 'fas fa-pause mr-1');
+                $el.find('span').text('Pause');
+            }
+        }
+    });
+}
+
+$(document).on('click', '.play-song-btn', function (e) {
+    e.preventDefault();
+    const src = $(this).data('src');
+    if (!src) return;
+
+    if (activePlaySrc === src && !previewAudio.paused) {
+        previewAudio.pause();
+        resetPlayButtons();
+        return;
+    }
+
+    resetPlayButtons();
+    if (activePlaySrc !== src) {
+        previewAudio.src = src;
+        activePlaySrc = src;
+    }
+    previewAudio.play().then(() => {
+        setActivePlayButtons(src);
+    }).catch(() => {
+        resetPlayButtons();
+    });
+});
+
+previewAudio.addEventListener('ended', () => {
+    resetPlayButtons();
 });
 
 // Delete Confirmation Modal
