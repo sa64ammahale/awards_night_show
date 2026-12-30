@@ -95,6 +95,29 @@ if (isset($_POST['update_award'])) {
     exit();
 }
 
+// Handle Song Download (forces download with clean filename)
+if (isset($_GET['download_song'])) {
+    $id = (int)$_GET['download_song'];
+    $row = $conn->query("SELECT song_url FROM employee_awards WHERE id=$id")->fetch_assoc();
+    if ($row && !empty($row['song_url'])) {
+        $filename = basename($row['song_url']);
+        $filepath = __DIR__ . "/songs/" . $filename;
+        if (is_file($filepath)) {
+            $cleanName = preg_replace('/^\d+_/', '', $filename);
+            $mime = function_exists('mime_content_type') ? mime_content_type($filepath) : 'application/octet-stream';
+            header('Content-Description: File Transfer');
+            header('Content-Type: ' . $mime);
+            header('Content-Disposition: attachment; filename="' . str_replace('"', '', $cleanName) . '"');
+            header('Content-Length: ' . filesize($filepath));
+            header('Cache-Control: no-cache, must-revalidate');
+            readfile($filepath);
+            exit();
+        }
+    }
+    header("Location: admin.php?status=notfound");
+    exit();
+}
+
 // Handle Delete with File Cleanup
 if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
@@ -135,6 +158,7 @@ $statusMap = [
     'added' => ['icon' => 'fa-check-circle', 'text' => 'Award entry added successfully!', 'type' => 'success'],
     'updated' => ['icon' => 'fa-check-circle', 'text' => 'Award entry updated successfully!', 'type' => 'info'],
     'deleted' => ['icon' => 'fa-trash-alt', 'text' => 'Award entry deleted.', 'type' => 'danger'],
+    'notfound' => ['icon' => 'fa-exclamation-circle', 'text' => 'Song file not found on server.', 'type' => 'danger'],
 ];
 ?>
 <!DOCTYPE html>
@@ -606,6 +630,12 @@ $statusMap = [
             cursor: pointer;
         }
 
+        .btn-icon-action.download:hover {
+            border-color: rgba(56, 184, 124, 0.5);
+            background: rgba(56, 184, 124, 0.16);
+            color: #6ee7b7;
+        }
+
         .btn-icon-action.edit:hover {
             border-color: rgba(78, 168, 222, 0.5);
             background: rgba(78, 168, 222, 0.16);
@@ -898,6 +928,11 @@ $statusMap = [
                                 </td>
                                 <td class="text-right">
                                     <div class="d-inline-flex" style="gap:6px;">
+                                        <?php if ($hasSong): ?>
+                                        <a href="admin.php?download_song=<?php echo (int)$row['id']; ?>" class="btn-icon-action download" title="Download song" aria-label="Download song" style="text-decoration:none;">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                        <?php endif; ?>
                                         <button type="button" class="btn-icon-action edit edit-btn" title="Edit"
                                             data-id="<?php echo (int)$row['id']; ?>"
                                             data-name="<?php echo htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8'); ?>"
@@ -1071,7 +1106,10 @@ $('.edit-btn').on('click', function () {
 
     const mediaNotes = [];
     if ($b.data('video')) mediaNotes.push('<i class="fas fa-video text-info mr-1"></i>Video attached');
-    if ($b.data('song')) mediaNotes.push('<i class="fas fa-music text-success mr-1"></i>Song attached');
+    if ($b.data('song')) {
+        const dlUrl = 'admin.php?download_song=' + encodeURIComponent($b.data('id'));
+        mediaNotes.push('<i class="fas fa-music text-success mr-1"></i>Song attached (<a href="' + dlUrl + '" style="color:#6ee7b7; text-decoration:underline;">Download</a>)');
+    }
     $('#editCurrentMedia').html(mediaNotes.length ? mediaNotes.join(' &nbsp;·&nbsp; ') : 'Currently photo only');
 
     $('#editModal').modal('show');

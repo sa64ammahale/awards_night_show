@@ -1101,6 +1101,10 @@ if ($result && $result->num_rows > 0) {
                                     <i class="fas fa-play" id="musicIcon"></i>
                                     <span id="musicLabel">Play Winner Song</span>
                                 </button>
+                                <a id="songDownloadBtn" class="btn-song d-none" href="#" download title="Download winner song" aria-label="Download winner song" style="text-decoration:none; padding: 11px 16px;">
+                                    <i class="fas fa-download"></i>
+                                    <span>Download</span>
+                                </a>
                                 <button id="revealAwardBtn" class="btn-reveal" type="button">
                                     <i class="fas fa-sparkles fa-star"></i>
                                     <span>Reveal Award</span>
@@ -1567,9 +1571,20 @@ if ($result && $result->num_rows > 0) {
             setSongBtnPlaying(false);
 
             const musicBtn = document.getElementById('musicToggleBtn');
+            const downloadBtn = document.getElementById('songDownloadBtn');
             const hasSong = Boolean(winner.song_url && winner.song_url.trim() !== '');
             musicBtn.disabled = !hasSong;
             document.getElementById('musicLabel').textContent = hasSong ? 'Play Winner Song' : 'No Song Added';
+
+            if (hasSong) {
+                const songUrl = `songs/${encodeURIComponent(winner.song_url).replace(/%2F/g, '/')}`;
+                downloadBtn.href = songUrl;
+                downloadBtn.setAttribute('download', winner.song_url);
+                downloadBtn.classList.remove('d-none');
+            } else {
+                downloadBtn.href = '#';
+                downloadBtn.classList.add('d-none');
+            }
 
             musicBtn.onclick = () => {
                 if (!hasSong) return;
