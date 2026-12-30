@@ -1,0 +1,20 @@
+# Environment variables (contains secrets)
+.env
+.env.*
+!.env.example
+
+# Uploaded media files (keep folder structure via .gitkeep and app logo)
+songs/*
+!songs/.gitkeep
+videos/*
+!videos/.gitkeep
+images/*
+!images/logo_transparent.png
+!images/.gitkeep
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
