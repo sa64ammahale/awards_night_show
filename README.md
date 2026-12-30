@@ -144,10 +144,12 @@ CREATE TABLE `employee_awards` (
 Internal event application — **InCredit Solutions Udaan Awards 2026**.
 
 
-![alt text](image.png)
+![alt text](example_images\image.png)
 
-![alt text](image-1.png)
+![alt text](example_images\image-1.png)
 
-![alt text](image-2.png)
+![alt text](example_images\image-2.png)
 
-![alt text](image-3.png)
+![alt text](example_images\image-3.png)
+
+example_images\
