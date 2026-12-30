@@ -1,6 +1,6 @@
-# INCREDIT SOLUTIONS UDAAN AWARDS 2026
+# UDAAN AWARDS 2026
 
-A sleek, live-event awards reveal web application built with PHP, MySQL, and modern front-end technologies. Features a **Blur Mystery Horizontal Photo Reel**, an offline **Web Audio API sound engine** (metallic ticks, launch whoosh, brass bell ding & celebration chime), a cinematic **Winner Spotlight** modal with custom song playback & download, and a dark-gold **Award Manager** admin panel.
+A sleek, live-event awards reveal web application built with PHP, MySQL, and modern front-end technologies. Features a **Blur Mystery Horizontal Photo Reel**, an offline **Web Audio API sound engine** (metallic ticks, launch whoosh, brass bell ding & celebration chime), a cinematic **Winner Spotlight** modal with custom song playback & download, configurable **Company / Brand Settings**, and a dark-gold **Award Manager** admin panel.
 
 ---
 
@@ -35,6 +35,7 @@ A sleek, live-event awards reveal web application built with PHP, MySQL, and mod
 
 ### Award Manager (`admin.php`)
 - Cohesive dark-gold dashboard matching the live stage.
+- **Brand & Event Settings**: Click **Settings** in the header to set your **Company / Brand Name**, **Event Name**, and upload or remove a custom **Brand Logo** — updates automatically across the entire project (saved in `settings.json`).
 - **KPI Summary Strip**: Total Nominees, With Video, With Song, and Missing Song.
 - **Add & Edit Nominees**: Sticky Add panel with custom styled file pickers and live image preview; Edit modal showing current photo preview and attached media links.
 - **Inline Song Player & Download**: Play/pause preview button and forced-download button (`?download_song=<id>`) right in the Actions column and inside the Edit modal.
@@ -141,15 +142,13 @@ CREATE TABLE `employee_awards` (
 
 ## License
 
-Internal event application — **InCredit Solutions Udaan Awards 2026**.
+Internal event application — **Udaan Awards**.
 
 
-![alt text](example_images\image.png)
+![Live Stage — Horizontal Photo Reel](example_images\image-1.png)
 
-![alt text](example_images\image-1.png)
+![Award Manager — Admin Panel](example_images\image.png)
 
-![alt text](example_images\image-2.png)
+![Award - Revel](example_images\image-3.png)
 
-![alt text](example_images\image-3.png)
-
-example_images\
+![Add Nominee](C:\xampp\htdocs\awards\example_images\image-2.png)

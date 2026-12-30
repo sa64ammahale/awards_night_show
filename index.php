@@ -1,6 +1,12 @@
 <?php
-// Database Connection
+// Database Connection & Settings
 require_once __DIR__ . '/config.php';
+
+$appSettings = getAppSettings();
+$companyName = $appSettings['company_name'];
+$eventName   = $appSettings['event_name'];
+$logoUrl     = getLogoUrl($appSettings);
+$fullTitle   = getFullEventTitle($appSettings);
 
 $query = "SELECT * FROM employee_awards ORDER BY id ASC";
 $result = $conn->query($query);
@@ -16,7 +22,7 @@ if ($result && $result->num_rows > 0) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INCREDIT SOLUTIONS UDAAN AWARDS 2026</title>
+    <title><?php echo htmlspecialchars($fullTitle, ENT_QUOTES, 'UTF-8'); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1006,7 +1012,9 @@ if ($result && $result->num_rows > 0) {
     <!-- Header -->
     <header class="app-header">
         <div class="brand-wrap">
-            <img src="images/logo_transparent.png" alt="InCredit Solutions Logo" class="brand-logo" onerror="this.style.display='none'">
+            <?php if ($logoUrl !== ''): ?>
+            <img src="<?php echo htmlspecialchars($logoUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($companyName !== '' ? $companyName . ' Logo' : 'Event Logo', ENT_QUOTES, 'UTF-8'); ?>" class="brand-logo" onerror="this.style.display='none'">
+            <?php endif; ?>
             <span class="progress-pill" id="progressPill">
                 <span class="dot"></span>
                 <span id="progressText">0 / 0 Awarded</span>
@@ -1014,8 +1022,10 @@ if ($result && $result->num_rows > 0) {
         </div>
 
         <div class="brand-center">
-            <div class="brand-eyebrow">InCredit Solutions Presents</div>
-            <h1 class="brand-title">UDAAN AWARDS 2026</h1>
+            <?php if ($companyName !== ''): ?>
+            <div class="brand-eyebrow"><?php echo htmlspecialchars($companyName, ENT_QUOTES, 'UTF-8'); ?> Presents</div>
+            <?php endif; ?>
+            <h1 class="brand-title"><?php echo htmlspecialchars($eventName, ENT_QUOTES, 'UTF-8'); ?></h1>
         </div>
 
         <div class="header-actions">
@@ -1126,7 +1136,7 @@ if ($result && $result->num_rows > 0) {
                         </div>
                         <div class="col-lg-6 pl-lg-5">
                             <div class="winner-badge-wrap">
-                                <span class="winner-badge-label"><i class="fas fa-crown"></i> Udaan 2026 Winner</span>
+                                <span class="winner-badge-label"><i class="fas fa-crown"></i> <?php echo htmlspecialchars($eventName, ENT_QUOTES, 'UTF-8'); ?> Winner</span>
                             </div>
                             <div id="winnerName" class="winner-name"></div>
 

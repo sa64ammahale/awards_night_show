@@ -46,3 +46,59 @@ $conn = new mysqli($DB_SERVERNAME, $DB_USERNAME, $DB_PASSWORD, $DB_NAME);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+
+// App Branding / Settings helpers (stored in settings.json)
+function getSettingsPath() {
+    return __DIR__ . '/settings.json';
+}
+
+function getAppSettings() {
+    $defaults = [
+        'company_name' => '',
+        'event_name'   => 'UDAAN AWARDS 2026',
+        'logo'         => '',
+    ];
+    $path = getSettingsPath();
+    if (!is_file($path)) {
+        return $defaults;
+    }
+    $decoded = json_decode(file_get_contents($path), true);
+    if (!is_array($decoded)) {
+        return $defaults;
+    }
+    $company = trim((string)($decoded['company_name'] ?? ''));
+    $event   = trim((string)($decoded['event_name'] ?? ''));
+    $logo    = basename(trim((string)($decoded['logo'] ?? '')));
+    return [
+        'company_name' => $company,
+        'event_name'   => $event !== '' ? $event : $defaults['event_name'],
+        'logo'         => $logo,
+    ];
+}
+
+function saveAppSettings(array $settings) {
+    $clean = [
+        'company_name' => trim((string)($settings['company_name'] ?? '')),
+        'event_name'   => trim((string)($settings['event_name'] ?? '')) ?: 'UDAAN AWARDS 2026',
+        'logo'         => basename(trim((string)($settings['logo'] ?? ''))),
+    ];
+    return file_put_contents(
+        getSettingsPath(),
+        json_encode($clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . PHP_EOL,
+        LOCK_EX
+    ) !== false;
+}
+
+function getLogoUrl(array $settings) {
+    $logo = basename(trim((string)($settings['logo'] ?? '')));
+    if ($logo !== '' && is_file(__DIR__ . '/images/' . $logo)) {
+        return 'images/' . rawurlencode($logo);
+    }
+    return '';
+}
+
+function getFullEventTitle(array $settings) {
+    $company = trim((string)($settings['company_name'] ?? ''));
+    $event   = trim((string)($settings['event_name'] ?? 'UDAAN AWARDS 2026'));
+    return $company !== '' ? ($company . ' ' . $event) : $event;
+}

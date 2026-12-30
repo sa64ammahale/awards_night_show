@@ -1,6 +1,49 @@
 <?php
-// Database Connection
+// Database Connection & Settings
 require_once __DIR__ . '/config.php';
+
+$appSettings = getAppSettings();
+$companyName = $appSettings['company_name'];
+$eventName   = $appSettings['event_name'];
+$logoUrl     = getLogoUrl($appSettings);
+$fullTitle   = getFullEventTitle($appSettings);
+
+// Handle Brand / Event Settings Update
+if (isset($_POST['save_settings'])) {
+    $newLogo = $appSettings['logo'] ?? '';
+
+    // Remove existing logo if requested
+    if (!empty($_POST['remove_logo'])) {
+        if ($newLogo !== '' && is_file(__DIR__ . '/images/' . basename($newLogo))) {
+            unlink(__DIR__ . '/images/' . basename($newLogo));
+        }
+        $newLogo = '';
+    }
+
+    // Upload new logo if provided
+    if (!empty($_FILES['brand_logo']['name']) && $_FILES['brand_logo']['error'] === UPLOAD_ERR_OK) {
+        $ext = strtolower(pathinfo($_FILES['brand_logo']['name'], PATHINFO_EXTENSION));
+        $allowedExts = ['png', 'jpg', 'jpeg', 'webp', 'svg', 'gif'];
+        if (in_array($ext, $allowedExts, true)) {
+            if (!is_dir(__DIR__ . '/images')) {
+                mkdir(__DIR__ . '/images', 0777, true);
+            }
+            if ($newLogo !== '' && is_file(__DIR__ . '/images/' . basename($newLogo))) {
+                unlink(__DIR__ . '/images/' . basename($newLogo));
+            }
+            $newLogo = 'brand_logo_' . time() . '.' . $ext;
+            move_uploaded_file($_FILES['brand_logo']['tmp_name'], __DIR__ . '/images/' . $newLogo);
+        }
+    }
+
+    saveAppSettings([
+        'company_name' => $_POST['company_name'] ?? '',
+        'event_name'   => $_POST['event_name'] ?? 'UDAAN AWARDS 2026',
+        'logo'         => $newLogo,
+    ]);
+    header("Location: admin.php?status=settings_saved");
+    exit();
+}
 
 // Ensure folders exist
 $folders = ['images', 'videos', 'songs'];
@@ -159,6 +202,7 @@ $statusMap = [
     'updated' => ['icon' => 'fa-check-circle', 'text' => 'Award entry updated successfully!', 'type' => 'info'],
     'deleted' => ['icon' => 'fa-trash-alt', 'text' => 'Award entry deleted.', 'type' => 'danger'],
     'notfound' => ['icon' => 'fa-exclamation-circle', 'text' => 'Song file not found on server.', 'type' => 'danger'],
+    'settings_saved' => ['icon' => 'fa-check-circle', 'text' => 'Brand settings updated across the project!', 'type' => 'success'],
 ];
 ?>
 <!DOCTYPE html>
@@ -166,7 +210,7 @@ $statusMap = [
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Award Manager — INCREDIT SOLUTIONS UDAAN AWARDS 2026</title>
+    <title>Award Manager — <?php echo htmlspecialchars($fullTitle, ENT_QUOTES, 'UTF-8'); ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -743,16 +787,24 @@ $statusMap = [
 <header class="admin-header">
     <div class="d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center" style="gap:14px;">
-            <img src="images/logo_transparent.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+            <?php if ($logoUrl !== ''): ?>
+            <img src="<?php echo htmlspecialchars($logoUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($companyName !== '' ? $companyName . ' Logo' : 'Event Logo', ENT_QUOTES, 'UTF-8'); ?>" class="brand-logo" onerror="this.style.display='none'">
+            <?php endif; ?>
             <div>
                 <h1 class="page-title">Award Manager</h1>
-                <div class="page-subtitle">InCredit Solutions Udaan Awards 2026</div>
+                <div class="page-subtitle"><?php echo htmlspecialchars($fullTitle, ENT_QUOTES, 'UTF-8'); ?></div>
             </div>
         </div>
-        <a href="index.php" class="btn-gold">
-            <i class="fas fa-film"></i>
-            <span>Launch Stage Reel</span>
-        </a>
+        <div class="d-flex align-items-center" style="gap:10px;">
+            <button type="button" class="btn-ghost" data-toggle="modal" data-target="#settingsModal">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </button>
+            <a href="index.php" class="btn-gold">
+                <i class="fas fa-film"></i>
+                <span>Launch Stage Reel</span>
+            </a>
+        </div>
     </div>
 </header>
 
@@ -1048,6 +1100,63 @@ $statusMap = [
     </div>
 </div>
 
+<!-- Brand & Event Settings Modal -->
+<div class="modal fade" id="settingsModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form action="admin.php" method="POST" enctype="multipart/form-data" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-cog mr-2"></i>Brand &amp; Event Settings</h5>
+                <button type="button" class="close text-light" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="form-group">
+                    <label for="settingCompanyName">Company / Brand Name</label>
+                    <input type="text" id="settingCompanyName" name="company_name" class="form-control"
+                           placeholder="e.g. Acme Corp (leave blank to hide)"
+                           value="<?php echo htmlspecialchars($companyName, ENT_QUOTES, 'UTF-8'); ?>"
+                           maxlength="80">
+                    <small class="form-text mt-1" style="color:var(--text-muted);">
+                        Displayed in page titles, header eyebrow (<em>&ldquo;Brand Presents&rdquo;</em>), and the Award Manager subtitle.
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label for="settingEventName">Event Name</label>
+                    <input type="text" id="settingEventName" name="event_name" class="form-control"
+                           placeholder="e.g. UDAAN AWARDS 2026"
+                           value="<?php echo htmlspecialchars($eventName, ENT_QUOTES, 'UTF-8'); ?>"
+                           maxlength="80" required>
+                </div>
+                <div class="form-group mb-0">
+                    <label>Company / Brand Logo</label>
+                    <div class="photo-preview-wrap <?php echo $logoUrl !== '' ? 'show' : ''; ?>" id="settingLogoPreviewWrap">
+                        <img src="<?php echo htmlspecialchars($logoUrl, ENT_QUOTES, 'UTF-8'); ?>" alt="Logo Preview" class="photo-preview-img" id="settingLogoPreview" style="border-radius:10px; object-fit:contain; background:#0d0d13; padding:4px;">
+                        <div class="small" style="flex:1; color:var(--gold-bright);">Current logo</div>
+                        <?php if ($logoUrl !== ''): ?>
+                        <label class="mb-0 small d-inline-flex align-items-center" style="gap:5px; color:#ff9c9c; text-transform:none; letter-spacing:0; cursor:pointer;">
+                            <input type="checkbox" name="remove_logo" value="1"> Remove
+                        </label>
+                        <?php endif; ?>
+                    </div>
+                    <div class="file-box">
+                        <div class="file-box-icon"><i class="fas fa-image"></i></div>
+                        <div class="file-box-text">
+                            <strong id="settingLogoLabel">Upload logo</strong>
+                            <span>PNG, JPG, WEBP, SVG (transparent PNG recommended)</span>
+                        </div>
+                        <input type="file" name="brand_logo" id="settingLogoInput" accept="image/*">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-ghost" data-dismiss="modal">Cancel</button>
+                <button type="submit" name="save_settings" class="btn-gold">
+                    <i class="fas fa-save"></i> Save Settings
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- Delete Confirmation Modal -->
 <div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="modal-dialog modal-sm modal-dialog-centered">
@@ -1103,6 +1212,7 @@ bindFileInput('addSongInput', 'addSongLabel');
 bindFileInput('editPhotoInput', 'editPhotoLabel', 'edit_photo_preview');
 bindFileInput('editVideoInput', 'editVideoLabel');
 bindFileInput('editSongInput', 'editSongLabel');
+bindFileInput('settingLogoInput', 'settingLogoLabel', 'settingLogoPreview', 'settingLogoPreviewWrap');
 
 // Edit Modal
 $('.edit-btn').on('click', function () {
