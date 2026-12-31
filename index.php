@@ -1082,6 +1082,10 @@ if ($result && $result->num_rows > 0) {
                 <i class="fas fa-play"></i>
                 <span id="rollBtnLabel">Roll &amp; Reveal Winner</span>
             </button>
+            <button class="icon-btn" id="dockResetBtn" onclick="openResetModal()" title="Reset local awards &amp; start fresh" style="height:50px; padding:0 18px; border-radius:999px;">
+                <i class="fas fa-redo"></i>
+                <span>Start Fresh</span>
+            </button>
         </div>
         <div class="shortcut-hint">
             <span><span class="kbd">Space</span>Roll Reel</span>
@@ -1498,6 +1502,8 @@ if ($result && $result->num_rows > 0) {
             document.getElementById('winnerCountBadge').textContent = awarded;
             document.getElementById('statAwarded').textContent = awarded;
             document.getElementById('statRemaining').textContent = remaining;
+            const dockResetBtn = document.getElementById('dockResetBtn');
+            if (dockResetBtn) dockResetBtn.disabled = awarded === 0;
 
             const emptyState = document.getElementById('emptyState');
             const rollBtn = document.getElementById('rollBtn');
@@ -1834,7 +1840,7 @@ if ($result && $result->num_rows > 0) {
             $('#resetModal').modal('hide');
             updateUI();
             renderIdleReel();
-            showToast('All winners reset');
+            showToast('Awards reset — ready to start fresh!');
         }
 
         function toggleMute() {

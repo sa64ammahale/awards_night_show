@@ -1146,6 +1146,17 @@ $statusMap = [
                         <input type="file" name="brand_logo" id="settingLogoInput" accept="image/*">
                     </div>
                 </div>
+
+                <hr style="border-color: var(--border-subtle); margin: 20px 0 16px;">
+                <div class="d-flex align-items-center justify-content-between p-3" style="background: rgba(224, 82, 82, 0.08); border: 1px solid rgba(224, 82, 82, 0.28); border-radius: 12px; gap: 12px;">
+                    <div>
+                        <div class="font-weight-semibold" style="color: #ffb3b3; font-size: 0.86rem;">Reset Local Awards</div>
+                        <div class="small" style="color: var(--text-muted);">Clears saved winner history in this browser (<span id="adminSavedCount">0</span> crowned).</div>
+                    </div>
+                    <button type="button" class="btn-ghost" id="adminResetAwardsBtn" style="border-color: rgba(224, 82, 82, 0.45); color: #ff9c9c; white-space: nowrap;">
+                        <i class="fas fa-redo"></i> Start Fresh
+                    </button>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-ghost" data-dismiss="modal">Cancel</button>
@@ -1154,6 +1165,21 @@ $statusMap = [
                 </button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- Reset Local Awards Confirmation Modal -->
+<div class="modal fade" id="resetLocalModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content p-4 text-center">
+            <div class="mb-3" style="font-size:2rem; color:#ff9c9c;"><i class="fas fa-redo"></i></div>
+            <h5 class="font-weight-bold mb-2">Start Fresh?</h5>
+            <p class="small mb-4" style="color:var(--text-muted);">This clears all locally stored award winners in this browser so every nominee returns to the stage reel. Your database entries will stay safe.</p>
+            <div class="d-flex" style="gap:10px;">
+                <button type="button" class="btn-ghost flex-fill" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn flex-fill" id="confirmResetLocalBtn" style="background:var(--danger); color:#fff; border-radius:10px; font-weight:600; font-size:0.84rem;">Reset</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -1347,6 +1373,34 @@ $('.filter-pill').on('click', function () {
     $(this).addClass('active');
     activeFilter = $(this).data('filter');
     applyFilters();
+});
+
+// Local Awards Reset (Settings Modal)
+function updateAdminSavedCount() {
+    let count = 0;
+    try {
+        const stored = JSON.parse(localStorage.getItem('winners') || '[]');
+        if (Array.isArray(stored)) count = stored.length;
+    } catch (e) {}
+    $('#adminSavedCount').text(count);
+    $('#adminResetAwardsBtn').prop('disabled', count === 0).css('opacity', count === 0 ? 0.45 : 1);
+}
+
+$('#settingsModal').on('show.bs.modal', updateAdminSavedCount);
+$('#adminResetAwardsBtn').on('click', function () {
+    $('#settingsModal').modal('hide');
+    $('#resetLocalModal').modal('show');
+});
+$('#confirmResetLocalBtn').on('click', function () {
+    localStorage.removeItem('winners');
+    $('#resetLocalModal').modal('hide');
+    updateAdminSavedCount();
+    const toast = $('<div class="status-toast success"><i class="fas fa-check-circle"></i><span>Local awards cleared — ready to start fresh!</span></div>');
+    $('body').append(toast);
+    setTimeout(() => {
+        toast.css({ transition: 'opacity 0.4s ease, transform 0.4s ease', opacity: 0, transform: 'translateX(20px)' });
+        setTimeout(() => toast.remove(), 420);
+    }, 3000);
 });
 </script>
 </body>
