@@ -266,12 +266,26 @@ if ($result && $result->num_rows > 0) {
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
         }
 
-        /* Horizontal Photo Reel Shell */
+        /* Horizontal Photo Reel Shell — Luxury Cinema Gala */
         .reel-shell {
             position: relative;
             width: 100%;
             max-width: 1680px;
-            padding: 34px 0;
+            padding: 42px 0;
+        }
+
+        /* Warm overhead spotlight halo behind center card */
+        .stage-aura {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 520px;
+            height: 460px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(247, 225, 145, 0.16) 0%, rgba(212, 175, 55, 0.06) 42%, transparent 72%);
+            pointer-events: none;
+            z-index: 1;
+            filter: blur(8px);
         }
 
         /* Top & bottom horizontal gold rails */
@@ -279,10 +293,10 @@ if ($result && $result->num_rows > 0) {
         .reel-shell::after {
             content: "";
             position: absolute;
-            left: 4%;
-            right: 4%;
+            left: 5%;
+            right: 5%;
             height: 1px;
-            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 20%, rgba(247, 225, 145, 0.85) 50%, rgba(212, 175, 55, 0.55) 80%, transparent 100%);
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.25) 18%, rgba(247, 225, 145, 0.78) 50%, rgba(212, 175, 55, 0.25) 82%, transparent 100%);
             z-index: 5;
         }
         .reel-shell::before { top: 0; }
@@ -291,10 +305,12 @@ if ($result && $result->num_rows > 0) {
         .reel-viewport {
             position: relative;
             width: 100%;
-            height: calc(var(--card-h) + 34px);
+            height: calc(var(--card-h) + 64px);
             overflow: hidden;
             display: flex;
             align-items: center;
+            perspective: 1200px;
+            -webkit-perspective: 1200px;
         }
 
         /* Edge fade masks */
@@ -304,84 +320,104 @@ if ($result && $result->num_rows > 0) {
             position: absolute;
             top: 0;
             bottom: 0;
-            width: 16%;
-            min-width: 72px;
+            width: 18%;
+            min-width: 80px;
             z-index: 12;
             pointer-events: none;
         }
         .reel-viewport::before {
             left: 0;
-            background: linear-gradient(90deg, #07070b 0%, rgba(7, 7, 11, 0.82) 38%, transparent 100%);
+            background: linear-gradient(90deg, #060609 0%, rgba(6, 6, 9, 0.88) 40%, transparent 100%);
         }
         .reel-viewport::after {
             right: 0;
-            background: linear-gradient(270deg, #07070b 0%, rgba(7, 7, 11, 0.82) 38%, transparent 100%);
+            background: linear-gradient(270deg, #060609 0%, rgba(6, 6, 9, 0.88) 40%, transparent 100%);
         }
 
-        /* Center Spotlight Frame */
+        /* Sculpted Metallic Gold Spotlight Bezel */
         .center-spotlight {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: calc(var(--card-w) + 18px);
-            height: calc(var(--card-h) + 18px);
+            width: calc(var(--card-w) + 28px);
+            height: calc(var(--card-h) + 28px);
             transform: translate(-50%, -50%);
-            border-radius: 22px;
-            border: 2px solid rgba(247, 225, 145, 0.85);
+            border-radius: 26px;
+            border: 1.5px solid rgba(247, 225, 145, 0.65);
+            background: linear-gradient(135deg, rgba(247, 225, 145, 0.06) 0%, transparent 45%, rgba(212, 175, 55, 0.05) 100%);
             box-shadow:
-                0 0 0 1px rgba(212, 175, 55, 0.25),
-                0 0 42px rgba(212, 175, 55, 0.34),
-                inset 0 0 28px rgba(212, 175, 55, 0.12);
+                0 0 0 1px rgba(212, 175, 55, 0.18),
+                0 0 48px rgba(212, 175, 55, 0.28),
+                0 24px 60px rgba(0, 0, 0, 0.65),
+                inset 0 0 32px rgba(212, 175, 55, 0.09);
             pointer-events: none;
             z-index: 15;
-            transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+            overflow: hidden;
+            transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
         }
+
+        /* Sweeping specular light sheen across the spotlight bezel */
+        .center-spotlight::before {
+            content: "";
+            position: absolute;
+            inset: -40%;
+            background: linear-gradient(115deg, transparent 38%, rgba(255, 245, 200, 0.16) 50%, transparent 62%);
+            transform: translateX(-100%);
+            animation: bezelSheen 5.5s ease-in-out infinite;
+        }
+
+        @keyframes bezelSheen {
+            0%, 35% { transform: translateX(-100%); }
+            75%, 100% { transform: translateX(100%); }
+        }
+
+        .bezel-corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: var(--gold-bright);
+            border-style: solid;
+            pointer-events: none;
+            z-index: 16;
+            filter: drop-shadow(0 0 6px rgba(247, 225, 145, 0.8));
+        }
+        .bezel-corner.tl { top: -1px; left: -1px; border-width: 3px 0 0 3px; border-top-left-radius: 26px; }
+        .bezel-corner.tr { top: -1px; right: -1px; border-width: 3px 3px 0 0; border-top-right-radius: 26px; }
+        .bezel-corner.bl { bottom: -1px; left: -1px; border-width: 0 0 3px 3px; border-bottom-left-radius: 26px; }
+        .bezel-corner.br { bottom: -1px; right: -1px; border-width: 0 3px 3px 0; border-bottom-right-radius: 26px; }
 
         .center-spotlight.locked {
             border-color: #fff3c4;
-            transform: translate(-50%, -50%) scale(1.04);
+            transform: translate(-50%, -50%) scale(1.05);
             box-shadow:
-                0 0 0 4px rgba(212, 175, 55, 0.38),
-                0 0 70px rgba(247, 225, 145, 0.65),
-                0 0 120px rgba(212, 175, 55, 0.35),
-                inset 0 0 36px rgba(247, 225, 145, 0.22);
+                0 0 0 3px rgba(212, 175, 55, 0.42),
+                0 0 80px rgba(247, 225, 145, 0.7),
+                0 0 130px rgba(212, 175, 55, 0.35),
+                inset 0 0 40px rgba(247, 225, 145, 0.18);
             animation: lockPulse 0.9s ease-out;
         }
 
         @keyframes lockPulse {
             0% { transform: translate(-50%, -50%) scale(1); }
-            40% { transform: translate(-50%, -50%) scale(1.08); }
-            100% { transform: translate(-50%, -50%) scale(1.04); }
+            42% { transform: translate(-50%, -50%) scale(1.09); }
+            100% { transform: translate(-50%, -50%) scale(1.05); }
         }
 
-        /* Top & bottom indicator needles */
+        /* Sculpted SVG Diamond-Gold Indicator Needles */
         .needle {
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            width: 0;
-            height: 0;
+            width: 34px;
+            height: 30px;
             z-index: 18;
             pointer-events: none;
-            filter: drop-shadow(0 0 10px rgba(247, 225, 145, 0.9));
+            filter: drop-shadow(0 0 12px rgba(247, 225, 145, 0.9));
             transition: transform 0.06s ease-out;
         }
 
-        .needle.top {
-            top: 2px;
-            border-left: 14px solid transparent;
-            border-right: 14px solid transparent;
-            border-top: 22px solid var(--gold-bright);
-            transform-origin: 50% 0%;
-        }
-
-        .needle.bottom {
-            bottom: 2px;
-            border-left: 14px solid transparent;
-            border-right: 14px solid transparent;
-            border-bottom: 22px solid var(--gold-bright);
-            transform-origin: 50% 100%;
-        }
+        .needle.top { top: 6px; transform-origin: 50% 0%; }
+        .needle.bottom { bottom: 6px; transform-origin: 50% 100%; }
 
         .needle.top.tick { transform: translateX(-50%) scaleY(1.22); }
         .needle.bottom.tick { transform: translateX(-50%) scaleY(1.22); }
@@ -392,9 +428,9 @@ if ($result && $result->num_rows > 0) {
             top: 0;
             bottom: 0;
             left: 50%;
-            width: 2px;
+            width: 1px;
             transform: translateX(-50%);
-            background: linear-gradient(180deg, rgba(247, 225, 145, 0.7), rgba(247, 225, 145, 0.12), rgba(247, 225, 145, 0.7));
+            background: linear-gradient(180deg, rgba(247, 225, 145, 0.65), rgba(247, 225, 145, 0.08), rgba(247, 225, 145, 0.65));
             z-index: 2;
             pointer-events: none;
         }
@@ -405,23 +441,39 @@ if ($result && $result->num_rows > 0) {
             align-items: center;
             gap: var(--card-gap);
             will-change: transform;
+            transform-style: preserve-3d;
             position: relative;
             z-index: 6;
             padding: 0;
         }
 
-        /* Portrait Nominee Card */
+        /* Portrait Nominee Card — Frosted Cinema Glass */
         .nominee-card {
             flex: 0 0 var(--card-w);
             width: var(--card-w);
             height: var(--card-h);
-            border-radius: 18px;
+            border-radius: 20px;
             overflow: hidden;
             position: relative;
-            background: #14141d;
-            border: 1.5px solid rgba(212, 175, 55, 0.28);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
-            transition: transform 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+            background: #12121a;
+            border: 1.5px solid rgba(212, 175, 55, 0.34);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transform-origin: center center;
+            will-change: transform, opacity;
+            transition: border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        /* Subtle dark satin glass tint + diagonal sheen over blurred photos */
+        .nominee-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 42%, transparent 25%, rgba(8, 8, 12, 0.56) 100%),
+                linear-gradient(135deg, rgba(255, 245, 210, 0.1) 0%, transparent 42%, rgba(0, 0, 0, 0.35) 100%);
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.55s ease;
         }
 
         .nominee-card img {
@@ -430,8 +482,8 @@ if ($result && $result->num_rows > 0) {
             object-fit: cover;
             object-position: center top;
             display: block;
-            filter: blur(11px) saturate(1.1) brightness(0.88);
-            transform: scale(1.08);
+            filter: blur(13px) saturate(1.12) brightness(0.76);
+            transform: scale(1.12);
             transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -455,9 +507,10 @@ if ($result && $result->num_rows > 0) {
             left: 0;
             right: 0;
             bottom: 0;
-            padding: 40px 14px 14px;
+            padding: 44px 14px 16px;
             background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.72) 45%, rgba(5, 5, 8, 0.96) 100%);
             text-align: center;
+            z-index: 3;
         }
 
         .nominee-card-name {
@@ -465,58 +518,67 @@ if ($result && $result->num_rows > 0) {
             font-weight: 600;
             color: #fff;
             line-height: 1.25;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            filter: blur(8px);
-            opacity: 0.7;
+            filter: blur(7px);
+            opacity: 0.58;
             user-select: none;
             transition: filter 0.55s ease, opacity 0.55s ease;
         }
 
-        /* Subtle mystery lock badge on blurred cards */
-        .nominee-card::after {
-            content: "\f023";
-            font-family: "Font Awesome 5 Free";
-            font-weight: 900;
+        /* Classy Gold Crest / Star Medallion on blurred cards */
+        .mystery-crest {
             position: absolute;
-            top: 50%;
+            top: 46%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 44px;
-            height: 44px;
+            width: 58px;
+            height: 58px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(10, 10, 14, 0.52);
-            border: 1px solid rgba(247, 225, 145, 0.38);
-            color: rgba(247, 225, 145, 0.8);
-            font-size: 0.95rem;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            background: radial-gradient(circle at 35% 30%, rgba(247, 225, 145, 0.22), rgba(10, 10, 14, 0.68));
+            border: 1.5px solid rgba(247, 225, 145, 0.58);
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: var(--gold-bright);
+            font-size: 1.2rem;
+            z-index: 4;
             pointer-events: none;
-            opacity: 0.85;
-            transition: opacity 0.4s ease, transform 0.4s ease;
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .mystery-crest::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 1px solid rgba(247, 225, 145, 0.22);
         }
 
         /* Winning card smoothly unblurs into crystal-clear focus */
         .nominee-card.is-winner {
             border-color: var(--gold-bright);
-            box-shadow: 0 0 42px rgba(247, 225, 145, 0.65);
-            transform: scale(1.04);
+            box-shadow: 0 0 46px rgba(247, 225, 145, 0.7), 0 20px 54px rgba(0, 0, 0, 0.85);
             z-index: 9;
         }
 
-        .nominee-card.is-winner::after {
+        .nominee-card.is-winner::before {
+            opacity: 0.15;
+        }
+
+        .nominee-card.is-winner .mystery-crest {
             opacity: 0;
-            transform: translate(-50%, -50%) scale(1.4);
+            transform: translate(-50%, -50%) scale(1.55) rotate(25deg);
         }
 
         .nominee-card.is-winner img {
-            filter: blur(0) saturate(1.05) brightness(1);
+            filter: blur(0) saturate(1.06) brightness(1);
             transform: scale(1);
         }
 
@@ -531,7 +593,7 @@ if ($result && $result->num_rows > 0) {
         }
 
         .nominee-card.dimmed {
-            filter: brightness(0.32) saturate(0.5);
+            filter: brightness(0.28) saturate(0.45);
         }
 
         .mystery-pill {
@@ -1054,12 +1116,44 @@ if ($result && $result->num_rows > 0) {
         <div class="stage-caption" id="stageCaption">Next Grand Winner Spotlight</div>
 
         <div class="reel-shell">
-            <div class="needle top" id="needleTop" aria-hidden="true"></div>
-            <div class="needle bottom" id="needleBottom" aria-hidden="true"></div>
+            <div class="stage-aura" aria-hidden="true"></div>
+
+            <!-- Sculpted SVG Diamond-Gold Pointers -->
+            <div class="needle top" id="needleTop" aria-hidden="true">
+                <svg viewBox="0 0 34 30" width="34" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ngTop" x1="17" y1="0" x2="17" y2="28" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fff6d4"/>
+                            <stop offset="55%" stop-color="#f0d06b"/>
+                            <stop offset="100%" stop-color="#a87f1e"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M17 28L3 4H31L17 28Z" fill="url(#ngTop)" stroke="#fff6d4" stroke-width="1"/>
+                    <path d="M17 20L10 6H24L17 20Z" fill="#0d0b08" fill-opacity="0.35"/>
+                </svg>
+            </div>
+            <div class="needle bottom" id="needleBottom" aria-hidden="true">
+                <svg viewBox="0 0 34 30" width="34" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="ngBot" x1="17" y1="30" x2="17" y2="2" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fff6d4"/>
+                            <stop offset="55%" stop-color="#f0d06b"/>
+                            <stop offset="100%" stop-color="#a87f1e"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M17 2L3 26H31L17 2Z" fill="url(#ngBot)" stroke="#fff6d4" stroke-width="1"/>
+                    <path d="M17 10L10 24H24L17 10Z" fill="#0d0b08" fill-opacity="0.35"/>
+                </svg>
+            </div>
 
             <div class="reel-viewport" id="reelViewport">
                 <div class="center-line" aria-hidden="true"></div>
-                <div class="center-spotlight" id="centerSpotlight" aria-hidden="true"></div>
+                <div class="center-spotlight" id="centerSpotlight" aria-hidden="true">
+                    <span class="bezel-corner tl"></span>
+                    <span class="bezel-corner tr"></span>
+                    <span class="bezel-corner bl"></span>
+                    <span class="bezel-corner br"></span>
+                </div>
                 <div class="reel-track" id="reelTrack"></div>
 
                 <div class="empty-state" id="emptyState">
@@ -1460,10 +1554,48 @@ if ($result && $result->num_rows > 0) {
             return `
                 <div class="nominee-card" data-idx="${idx}" data-id="${escapeHtml(normalizeId(emp.id))}">
                     ${imgBlock}
+                    <div class="mystery-crest" aria-hidden="true"><i class="fas fa-star"></i></div>
                     <div class="nominee-card-overlay">
                         <div class="nominee-card-name">${safeName}</div>
                     </div>
                 </div>`;
+        }
+
+        // Prevent duplicate nominees from appearing close together in the reel
+        function buildNonRepeatingList(pool, targetLen, forceEndItem = null) {
+            if (pool.length === 0) return [];
+            const minGap = Math.min(4, Math.max(0, pool.length - 1));
+            const result = [];
+            while (result.length < targetLen) {
+                const recentIds = new Set(result.slice(-minGap).map(e => normalizeId(e.id)));
+                let candidates = pool.filter(e => !recentIds.has(normalizeId(e.id)));
+                if (candidates.length === 0) candidates = pool;
+                const pick = candidates[Math.floor(Math.random() * candidates.length)];
+                result.push(pick);
+            }
+            if (forceEndItem) result.push(forceEndItem);
+            return result;
+        }
+
+        // Real-time 3D perspective coverflow based on card distance from center spotlight
+        function applyCoverflow(trackOffsetX) {
+            const { cardW, stride } = getMetrics();
+            const vpCenter = reelViewport.clientWidth / 2;
+            const cards = reelTrack.children;
+            for (let i = 0; i < cards.length; i++) {
+                const card = cards[i];
+                const cardCenter = trackOffsetX + i * stride + cardW / 2;
+                const distPx = cardCenter - vpCenter;
+                const norm = distPx / stride; // 0 = dead center, ±1 = immediate neighbor
+                const absNorm = Math.min(Math.abs(norm), 3.6);
+
+                const scale = Math.max(0.76, 1.04 - absNorm * 0.11);
+                const rotateY = Math.max(-24, Math.min(24, -norm * 10));
+                const opacity = Math.max(0.28, 1 - absNorm * 0.2);
+
+                card.style.transform = `scale(${scale.toFixed(3)}) rotateY(${rotateY.toFixed(2)}deg)`;
+                card.style.opacity = opacity.toFixed(3);
+            }
         }
 
         function centerCardAtIndex(index) {
@@ -1480,16 +1612,13 @@ if ($result && $result->num_rows > 0) {
                 reelTrack.style.transform = 'translate3d(0,0,0)';
                 return;
             }
-            const pool = shuffle(activeEmployees);
-            const displayList = [];
-            const minCards = Math.max(18, pool.length * 2);
-            while (displayList.length < minCards) {
-                displayList.push(...shuffle(pool));
-            }
+            const minCards = Math.max(19, activeEmployees.length * 2);
+            const displayList = buildNonRepeatingList(activeEmployees, minCards);
             reelTrack.innerHTML = displayList.map((e, i) => createCardHTML(e, i)).join('');
             const startIdx = Math.floor(displayList.length / 2);
             currentOffset = centerCardAtIndex(startIdx);
             reelTrack.style.transform = `translate3d(${currentOffset}px, 0, 0)`;
+            applyCoverflow(currentOffset);
         }
 
         function updateUI() {
@@ -1588,26 +1717,17 @@ if ($result && $result->num_rows > 0) {
             // Choose winner randomly from remaining nominees
             const winner = activeEmployees[Math.floor(Math.random() * activeEmployees.length)];
 
-            // Build long dramatic strip with winner placed at winnerIndex
+            // Build long non-repeating dramatic strip with winner placed at winnerIndex
             const totalBefore = 58 + Math.floor(Math.random() * 14);
             const trailingBuffer = 10;
-            const strip = [];
+            const strip = buildNonRepeatingList(activeEmployees, totalBefore, winner);
 
-            while (strip.length < totalBefore) {
-                strip.push(...shuffle(activeEmployees));
-            }
-            strip.length = totalBefore;
-
-            const winnerIndex = strip.length;
-            strip.push(winner);
-
+            const winnerIndex = strip.length - 1;
             const tailPool = activeEmployees.length > 1
                 ? activeEmployees.filter(e => normalizeId(e.id) !== normalizeId(winner.id))
                 : activeEmployees;
-            while (strip.length < winnerIndex + 1 + trailingBuffer) {
-                strip.push(...shuffle(tailPool));
-            }
-            strip.length = winnerIndex + 1 + trailingBuffer;
+            const tail = buildNonRepeatingList(tailPool, trailingBuffer);
+            strip.push(...tail);
 
             reelTrack.innerHTML = strip.map((e, i) => createCardHTML(e, i)).join('');
 
@@ -1648,6 +1768,7 @@ if ($result && $result->num_rows > 0) {
 
                 currentOffset = x;
                 reelTrack.style.transform = `translate3d(${x}px, 0, 0)`;
+                applyCoverflow(x);
 
                 // Calculate which card is crossing the center needle
                 const vpCenter = reelViewport.clientWidth / 2;
@@ -1683,8 +1804,13 @@ if ($result && $result->num_rows > 0) {
             // Highlight winning card & dim neighbors
             reelTrack.querySelectorAll('.nominee-card').forEach(card => {
                 const idx = Number(card.getAttribute('data-idx'));
-                if (idx === winnerIndex) card.classList.add('is-winner');
-                else card.classList.add('dimmed');
+                if (idx === winnerIndex) {
+                    card.classList.add('is-winner');
+                    card.style.transform = 'scale(1.06) rotateY(0deg)';
+                    card.style.opacity = '1';
+                } else {
+                    card.classList.add('dimmed');
+                }
             });
 
             centerSpotlight.classList.add('locked');
